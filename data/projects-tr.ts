@@ -278,10 +278,10 @@ const ecommerce: ProjectCopy = {
         type: "table",
         columns: ["Senaryo", "Komut", "Koşunun gösterdiği"],
         rows: [
-          ["A — normal işleme", "`node send-orders.js 10`", "Mesaj başına bir `accepted` log satırı; ana kuyruk yaklaşık sıfır görünüre döndü; dead-letter boş kaldı"],
-          ["B — ani yük", "`node send-orders.js 500`", "Lambda 509 çağrı, %100 başarı, sıfır throttle, tepe eşzamanlılık 5, ortalama süre yaklaşık 100 ms. Görünür mesaj grafiği sıfıra yakındı; en eski mesajın yaşı yine de yaklaşık 2,7 dakikaya çıktı"],
-          ["C — işleme hatası", "`node send-failed-order.js`", "Betik yine `submitted` yazdı. Üç alımdan sonra mesaj `ecommerce-order-dev-order-dlq` içindeydi. Lambda `Errors` sıfır kaldı"],
-          ["D — kurtarma", "İncele, sonra sil veya redrive et", "Yönetilen redrive gövdeyi değiştirmeden kopyalar. `simulateFailure` hâlâ `true` iken redrive üç kez daha düşer. Test mesajını inceledikten sonra sil"],
+          ["A. Normal işleme", "`node send-orders.js 10`", "Mesaj başına bir `accepted` log satırı; ana kuyruk yaklaşık sıfır görünüre döndü; dead-letter boş kaldı"],
+          ["B. Ani yük", "`node send-orders.js 500`", "Lambda 509 çağrı, %100 başarı, sıfır throttle, tepe eşzamanlılık 5, ortalama süre yaklaşık 100 ms. Görünür mesaj grafiği sıfıra yakındı; en eski mesajın yaşı yine de yaklaşık 2,7 dakikaya çıktı"],
+          ["C. İşleme hatası", "`node send-failed-order.js`", "Betik yine `submitted` yazdı. Üç alımdan sonra mesaj `ecommerce-order-dev-order-dlq` içindeydi. Lambda `Errors` sıfır kaldı"],
+          ["D. Kurtarma", "İncele, sonra sil veya redrive et", "Yönetilen redrive gövdeyi değiştirmeden kopyalar. `simulateFailure` hâlâ `true` iken redrive üç kez daha düşer. Test mesajını inceledikten sonra sil"],
         ],
       },
       {

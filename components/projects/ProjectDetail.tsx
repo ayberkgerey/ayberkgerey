@@ -52,8 +52,8 @@ function ProjectFigure({
         <Image
           src={image.src}
           alt={image.alt}
-          sizes="(min-width: 1280px) 60rem, (min-width: 1024px) 70vw, 100vw"
-          className="h-auto w-full"
+          sizes={image.compact ? "(min-width: 640px) 36rem, 100vw" : "(min-width: 1280px) 60rem, (min-width: 1024px) 70vw, 100vw"}
+          className={image.compact ? "mx-auto h-auto w-full max-w-md" : "h-auto w-full"}
         />
         <span className="absolute right-4 top-4 inline-flex items-center gap-2 border border-line bg-obsidian/80 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-silver opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
           {fullSizeLabel} <ExternalIcon className="size-3" />

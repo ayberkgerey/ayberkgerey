@@ -32,7 +32,7 @@ export const profileTr = {
   ] as const,
   journeyTitle: "Koddan buluta.",
   journeySummary: [
-    "Kariyerimin ilk yıllarında lojistik, siber güvenlik, IoT ve yapay zekâ ürünlerinde mobil ve web uygulamaları geliştirdim.",
+    "Kariyerimin ilk yıllarında IoT, havacılık ve yapay zekâ ürünlerinde mobil ve web uygulamaları geliştirdim.",
     "Bu deneyimi şimdi altyapıya taşıyorum: AWS ortamlarını tasarlıyor, Terraform ile tanımlıyor ve her tercihin gerekçesini yazıyorum.",
   ],
   journeyStages: [

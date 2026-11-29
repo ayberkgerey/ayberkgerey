@@ -14,6 +14,8 @@ export type ImageAsset = {
   src: StaticImageData;
   alt: string;
   caption?: string;
+  /** Render smaller so a low-resolution capture is not stretched full width. */
+  compact?: boolean;
 };
 
 export type TechStackItem = {

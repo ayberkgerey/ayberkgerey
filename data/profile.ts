@@ -48,7 +48,7 @@ export const profile = {
 
   journeyTitle: "From code to cloud.",
   journeySummary: [
-    "I spent the first part of my career building mobile and web applications for products in logistics, cybersecurity, IoT, and AI.",
+    "I spent the first part of my career building mobile and web applications for products in IoT, aviation, and AI.",
     "I'm now moving that product mindset to the infrastructure underneath, designing AWS environments, codifying them with Terraform, and writing down the trade-offs as I go.",
   ],
   journeyStages: [
@@ -118,7 +118,7 @@ export const profile = {
     },
     {
       skill: "SQS, Lambda, DLQ",
-      text: "Orders wait in a queue. After three failed receives, a poison message is isolated — not lost in a crash.",
+      text: "Orders wait in a queue. After three failed receives, a poison message is isolated, not lost in a crash.",
       projectSlug: "ecommerce-order-reliability",
       projectLabel: "Order Reliability",
       metal: "palladium",

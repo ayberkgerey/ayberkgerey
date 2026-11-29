@@ -112,6 +112,7 @@ const taskItUpScreenshots = [
     src: taskItUpTerraformPlan,
     alt: "First terraform plan in eu-central-1 adding a t2.nano and the outputs later used by the pipeline.",
     caption: "The first plan only adds resources. State stays local and is not committed.",
+    compact: true,
   },
   {
     src: taskItUpVpc,
@@ -155,7 +156,7 @@ export const projects: Project[] = [
     slug: "aws-3tier-taskapp",
     title: "Task It Up: three-tier app on AWS",
     summary:
-      "A task manager as three Docker containers on one EC2 instance in eu-central-1. Terraform defines the network and IAM; every push to main is tested, published to GHCR, and rolled out through Systems Manager with GitHub OIDC — no SSH keys or long-lived AWS access keys.",
+      "A task manager as three Docker containers on one EC2 instance in eu-central-1. Terraform defines the network and IAM; every push to main is tested, published to GHCR, and rolled out through Systems Manager with GitHub OIDC, with no SSH keys or long-lived AWS access keys.",
     kind: "Case study",
     featured: true,
     tags: ["AWS", "Terraform", "Docker", "GitHub Actions", "OIDC", "SSM", "EC2", "PostgreSQL"],
@@ -596,10 +597,10 @@ export const projects: Project[] = [
           type: "table",
           columns: ["Scenario", "Command", "What the run showed"],
           rows: [
-            ["A — normal processing", "`node send-orders.js 10`", "One `accepted` log line per message; main queue returned to about zero visible messages; dead-letter queue stayed empty"],
-            ["B — traffic spike", "`node send-orders.js 500`", "Lambda 509 invocations, 100% success, zero throttles, peak concurrency 5, average duration about 100 ms. Visible-message graph stayed near zero; oldest-message age still moved to about 2.7 minutes"],
-            ["C — processing failure", "`node send-failed-order.js`", "Script still reported `submitted`. After three receives the message sat in `ecommerce-order-dev-order-dlq`. Lambda `Errors` stayed at zero"],
-            ["D — recovery", "Inspect, then delete or redrive", "A managed redrive copies the body unchanged. Redriving while `simulateFailure` is still `true` fails three more times. Delete a lab message after inspection"],
+            ["A. Normal processing", "`node send-orders.js 10`", "One `accepted` log line per message; main queue returned to about zero visible messages; dead-letter queue stayed empty"],
+            ["B. Traffic spike", "`node send-orders.js 500`", "Lambda 509 invocations, 100% success, zero throttles, peak concurrency 5, average duration about 100 ms. Visible-message graph stayed near zero; oldest-message age still moved to about 2.7 minutes"],
+            ["C. Processing failure", "`node send-failed-order.js`", "Script still reported `submitted`. After three receives the message sat in `ecommerce-order-dev-order-dlq`. Lambda `Errors` stayed at zero"],
+            ["D. Recovery", "Inspect, then delete or redrive", "A managed redrive copies the body unchanged. Redriving while `simulateFailure` is still `true` fails three more times. Delete a lab message after inspection"],
           ],
         },
         {
