@@ -240,7 +240,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </dl>
 
           <div className="mt-10 animate-rise [animation-delay:360ms]">
-            <TagList tags={project.tags} label={copy.technologies} variant="gold" />
+            <TagList tags={project.tags} label={copy.technologies} variant="shine" />
           </div>
         </Container>
       </header>

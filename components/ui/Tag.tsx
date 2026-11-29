@@ -1,12 +1,19 @@
-type TagVariant = "default" | "gold";
+type TagVariant = "default" | "shine";
 
 export function Tag({ children, variant = "default" }: { children: string; variant?: TagVariant }) {
-  const styles =
-    variant === "gold"
-      ? "border border-gold bg-gold/15 px-3 py-1.5 font-mono text-[0.75rem] font-medium uppercase leading-4 tracking-[0.12em] text-[#efd4a0] shadow-[0_0_0_1px_rgb(197_163_106_/_0.25)]"
-      : "border border-hairline px-2.5 py-1 font-mono text-[0.6875rem] uppercase leading-4 tracking-[0.08em] text-silver";
+  if (variant === "shine") {
+    return (
+      <span className="tag-shine inline-flex items-center px-3.5 py-1.5 font-mono text-[0.75rem] font-medium uppercase leading-4 tracking-[0.12em]">
+        <span className="relative z-10">{children}</span>
+      </span>
+    );
+  }
 
-  return <span className={`inline-flex items-center ${styles}`}>{children}</span>;
+  return (
+    <span className="inline-flex items-center border border-hairline px-2.5 py-1 font-mono text-[0.6875rem] uppercase leading-4 tracking-[0.08em] text-silver">
+      {children}
+    </span>
+  );
 }
 
 export function TagList({
@@ -34,7 +41,7 @@ export function TagList({
         <li>
           <span
             className={`inline-flex items-center px-1 py-1 font-mono leading-4 ${
-              variant === "gold" ? "text-[0.75rem] text-gold" : "text-[0.6875rem] text-silver"
+              variant === "shine" ? "text-[0.75rem] text-silver" : "text-[0.6875rem] text-silver"
             }`}
           >
             +{hidden}

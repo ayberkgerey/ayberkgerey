@@ -124,7 +124,7 @@ export function ProjectCard({
             tags={project.tags}
             label={`${copy.technologiesUsedIn} ${project.title}`}
             limit={isFeature ? 6 : 4}
-            variant="gold"
+            variant="shine"
           />
         </div>
 
