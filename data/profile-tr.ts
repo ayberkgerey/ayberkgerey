@@ -3,12 +3,12 @@ import type { Certification, ExperienceItem, SkillGroup } from "@/types/content"
 
 export const profileTr = {
   ...profile,
-  role: "Yazılım mühendisi, bulut mimarisine geçiyor",
+  role: "Yazılım mühendisi · bulut mimarisine geçiş",
   label: "Yazılım mühendisi → Bulut mimarisi",
-  headline: "Yazılım yazmaktan sistem tasarlamaya.",
+  headline: "Uygulama geliştirmekten sistem tasarlamaya.",
   headlineHighlight: "sistem tasarlamaya.",
   intro:
-    "Yazılım mühendisiyim; bulut mimarisine genişliyorum. AWS ve Terraform ile elde projeler kuruyor, arkasındaki mühendislik kararlarını yazıyorum.",
+    "Yazılım mühendisiyim. Odakımı bulut mimarisine kaydırıyorum: AWS ve Terraform ile sistemler kuruyor, aldığım teknik kararları burada açıkça yazıyorum.",
   portrait: {
     ...profile.portrait,
     alt: "Ayberk Gerey’nin portresi",
@@ -17,52 +17,52 @@ export const profileTr = {
     "AWS mimarisi",
     "Terraform",
     "Bulut ağları",
-    "Altyapı olarak kod",
+    "Infrastructure as Code",
     "Sistem tasarımı",
   ],
   focusStack: [
     { name: "AWS", detail: "Bulut mimarisi", icon: "aws" },
-    { name: "Terraform", detail: "Altyapı olarak kod", icon: "terraform" },
+    { name: "Terraform", detail: "Infrastructure as Code", icon: "terraform" },
     { name: "Kubernetes", detail: "Orkestrasyon", icon: "kubernetes" },
-    { name: "Docker", detail: "Konteynerler", icon: "docker" },
+    { name: "Docker", detail: "Konteyner", icon: "docker" },
     { name: "System Design", detail: "Mimari", icon: "system-design" },
   ] as const,
   journeyTitle: "Koddan buluta.",
   journeySummary: [
-    "Kariyerimin ilk döneminde lojistik, siber güvenlik, IoT ve yapay zekâ ürünleri için mobil ve web uygulamaları yazdım.",
-    "Aynı ürün bakışını şimdi altyapıya taşıyorum: AWS ortamları tasarlıyor, Terraform ile kodluyor, ödünleşimleri yazıyorum.",
+    "Kariyerimin ilk yıllarında lojistik, siber güvenlik, IoT ve yapay zekâ ürünlerinde mobil ve web uygulamaları geliştirdim.",
+    "Bu deneyimi şimdi altyapıya taşıyorum: AWS ortamlarını tasarlıyor, Terraform ile tanımlıyor ve her tercihin gerekçesini yazıyorum.",
   ],
   journeyStages: [
     {
       label: "2020 – 2026",
       title: "Yazılım mühendisliği",
-      text: "React Native, TypeScript, Kotlin, Swift ve Angular ile mobil ve web uygulamaları.",
+      text: "React Native, TypeScript, Kotlin, Swift ve Angular ile mobil ve web uygulamaları geliştirdim.",
     },
     {
       label: "Şimdi",
       title: "Bulut temelleri",
-      text: "Gerçek ortamlarda kurulmuş ve hata senaryolarıyla denenmiş AWS mimarisi ve Terraform.",
+      text: "Gerçek AWS ortamlarında mimari kuruyor, Terraform ile tanımlıyor ve hata senaryolarını deniyorum.",
     },
     {
-      label: "Yön",
+      label: "Hedef",
       title: "Bulut mimarisi",
-      text: "Erişilebilirlik, güvenlik ve maliyet için sistem tasarlamak; kararları yazılı bırakmak.",
+      text: "Erişilebilir, güvenli ve maliyetini bilerek yönetilen sistemler tasarlamak; kararları yazılı bırakmak.",
     },
   ],
 };
 
 export const aboutTr: typeof about = {
   introduction: [
-    "Üç yıllık mobil ve web deneyimi olan, ürün odaklı bir yazılım geliştiriciyim. Şimdi odak noktam bulut ve çözüm mühendisliği.",
-    "Bu site o işin kaydı: kurduğum sistemler, neden bu şekilde şekillendikleri ve kırıldıklarında ne öğrendiğim.",
+    "Üç yıldır mobil ve web tarafında, ürünün gerçekten işe yaramasına odaklanarak yazılım geliştiriyorum. Şu an bu deneyimi bulut ve çözüm mimarisine taşıyorum.",
+    "Bu sitede kurduğum sistemleri, neden bu şekilde tasarladığımı ve bir şey kırıldığında ne öğrendiğimi yazıyorum.",
   ],
   softwareBackground: [
-    "Geçmişim uygulama geliştirmede. React Native, TypeScript, Kotlin, Swift ve Angular kullandım; havacılık, lojistik, siber güvenlik, IoT ve yapay zekâ ürünlerinde çalıştım.",
-    "Bu iş Bluetooth Low Energy ile donanım kontrolünden harita tabanlı Android uygulamalarına, güvenlik testi raporlama platformuna ve yapay zekâ destekli bir yol haritası ürününe kadar uzandı.",
+    "Temelim uygulama geliştirme. React Native, TypeScript, Kotlin, Swift ve Angular ile çalıştım; havacılık, lojistik, siber güvenlik, IoT ve yapay zekâ ürünlerinde yer aldım.",
+    "Bu süreçte Bluetooth Low Energy ile cihaz kontrolünden harita tabanlı bir Android uygulamasına, güvenlik testi raporlama platformundan yapay zekâ destekli bir yol haritası ürününe kadar farklı işler yaptım.",
   ],
   transition: [
-    "Aynı ürün bakışını şimdi uygulamaların altındaki altyapıya uyguluyorum: trafik onlara nasıl ulaşır, bir parça düştüğünde nasıl ayakta kalırlar, kimin neye erişimi vardır.",
-    "AWS, Terraform, Docker, Kubernetes ve gözlemlenebilirliği elde projelerle öğreniyor, her birini mimarisi, testleri ve yeniden bakacağım kararlarıyla yazıyorum.",
+    "Aynı yaklaşımı şimdi uygulamaların altındaki altyapıya uyguluyorum: trafik sisteme nasıl girer, bir parça düştüğünde sistem ayakta kalır mı, kim neye erişebilir.",
+    "AWS, Terraform, Docker, Kubernetes ve gözlemlenebilirliği kendi kurduğum projelerle öğreniyor; her birinin mimarisini, testlerini ve tekrar bakacağım kararlarını yazıyorum.",
   ],
 };
 
@@ -79,10 +79,10 @@ export const experienceTr: ExperienceItem[] = [
     employmentType: employmentType[experience[0].employmentType] ?? experience[0].employmentType,
     location: "İstanbul, Türkiye · Uzaktan",
     highlights: [
-      "Pegasus Airlines ile doğrudan çalışarak müşteriye dönük yazılım çözümlerine katkı verdim ve proje gereksinimlerini karşıladım.",
+      "Pegasus Airlines ile doğrudan çalıştım ve müşteriye dönük yazılımların gereksinimlerini karşıladım.",
       "Projeleri sıfırdan başlatıp uygulama ve üretime hazırlık aşamasına kadar bağımsız yürüttüm.",
-      "Proje gereksinimlerine ve teknik ihtiyaçlara göre uygulama mimarileri tasarladım ve uyguladım.",
-      "3 mobil ve 2 full-stack projede yazılım yaşam döngüsünün farklı aşamalarına katkı verdim.",
+      "Gereksinimlere ve teknik ihtiyaçlara göre uygulama mimarileri tasarladım ve hayata geçirdim.",
+      "Üç mobil ve iki full-stack projede yazılım yaşam döngüsünün farklı aşamalarında çalıştım.",
       "React Native (TypeScript/TSX), Swift, Kotlin, .NET ve Next.js ile uygulama geliştirdim.",
     ],
   },
@@ -92,9 +92,9 @@ export const experienceTr: ExperienceItem[] = [
     employmentType: employmentType[experience[1].employmentType] ?? experience[1].employmentType,
     location: "Göteborg, İsveç · Uzaktan",
     highlights: [
-      "Erken aşama bir girişimde yarı zamanlı çalışarak, kullanıcı hedeflerine göre kişiselleştirilmiş yol haritaları üreten bir yapay zekâ platformunun planlama, kurulum ve ön yüz geliştirme işlerine katıldım.",
-      "Yoldaş mobil uygulama için MVP’lerin kurulmasına yardım ettim.",
-      "Uluslararası bir ekiple şirketin temellerini atmaya, strateji tartışmalarına, iş geliştirme toplantılarına ve ekip hizasına katkı verdim.",
+      "Erken aşama bir girişimde yarı zamanlı çalıştım. Kullanıcı hedeflerine göre kişiselleştirilmiş yol haritaları üreten bir yapay zekâ platformunun planlama, kurulum ve ön yüz geliştirmesinde yer aldım.",
+      "Yoldaş mobil uygulamanın MVP’lerini kurmaya yardımcı oldum.",
+      "Uluslararası bir ekiple şirketin temellerini atarken strateji, iş geliştirme ve ekip hizası toplantılarına katıldım.",
     ],
   },
   {
@@ -104,7 +104,7 @@ export const experienceTr: ExperienceItem[] = [
     location: "Uzaktan",
     highlights: [
       "Müşteri şirketler için sızma testleri dahil siber güvenlik testlerini yöneten ve raporlayan bir web uygulamasını geliştirdim ve sürdürdüm.",
-      "Yapılan güvenlik testlerini izleme, yönetme ve bunlardan rapor üretme özelliklerini uyguladım.",
+      "Yapılan güvenlik testlerini izleme, yönetme ve bunlardan rapor üretme özelliklerini ekledim.",
     ],
   },
   {
@@ -113,8 +113,8 @@ export const experienceTr: ExperienceItem[] = [
     employmentType: employmentType[experience[3].employmentType] ?? experience[3].employmentType,
     location: "Türkiye · Uzaktan",
     highlights: [
-      "Sevkiyat, konteyner ve ticari sözleşmeleri kapsayan kargo takip ve lojistik ürünlerine katkı verdim.",
-      "Angular web uygulamasında ve HTML, CSS, JavaScript iniş sayfasında özellik geliştirdim ve hataları giderdim.",
+      "Sevkiyat, konteyner ve ticari sözleşmeleri kapsayan kargo takip ve lojistik ürünlerinde çalıştım.",
+      "Angular web uygulamasında ve HTML, CSS, JavaScript ile hazırlanan iniş sayfasında özellik geliştirdim, hataları giderdim.",
       "SSH üzerinden sunucu dağıtımlarını yönettim ve sürüm güncellemelerini yayınladım.",
       "Şirketin mobil uygulamasının MVP’sini React Native ile tamamladım.",
     ],
@@ -125,8 +125,8 @@ export const experienceTr: ExperienceItem[] = [
     employmentType: employmentType[experience[4].employmentType] ?? experience[4].employmentType,
     location: "Uzaktan",
     highlights: [
-      "Bluetooth Low Energy üzerinden bir hava temizleme cihazına bağlanan mobil uygulama için React Native işlevleri yazdım.",
-      "Kullanıcıların cihaz işlemlerini uzaktan izlemesini ve kontrol etmesini sağladım.",
+      "Bluetooth Low Energy üzerinden bir hava temizleme cihazına bağlanan mobil uygulamada React Native tarafını yazdım.",
+      "Kullanıcıların cihazı uzaktan izlemesini ve kontrol etmesini sağladım.",
     ],
   },
   {
@@ -135,8 +135,8 @@ export const experienceTr: ExperienceItem[] = [
     employmentType: employmentType[experience[5].employmentType] ?? experience[5].employmentType,
     location: "Zonguldak, Türkiye",
     highlights: [
-      "Üniversite projesinde Türkiye’nin resmi deprem risk haritasını Google Maps üzerine özel bir KML katmanı olarak oturtan bir Android uygulaması yazdım.",
-      "Kullanıcıların bulunduğu konumun sismik risk düzeyini görmesini ve bina güvenliği rehberine ulaşmasını sağladım.",
+      "Üniversite projesinde Türkiye’nin resmi deprem risk haritasını Google Maps üzerine özel bir KML katmanı olarak yerleştiren bir Android uygulaması yazdım.",
+      "Kullanıcılar bulunduğu konumun sismik risk düzeyini görebiliyor ve bina güvenliği rehberine ulaşabiliyor.",
     ],
   },
 ];

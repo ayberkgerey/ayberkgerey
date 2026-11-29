@@ -35,31 +35,31 @@ export function applyProjectCopy(project: Project, copy?: ProjectCopy): Project 
 const ecommerce: ProjectCopy = {
   title: "AWS üzerinde e-ticaret sipariş güvenilirliği",
   summary:
-    "Bildirim yavaşladığında siparişi yine kabul eden, geçici hataları yeniden deneyen ve üç denemeden sonra zehirli mesajı dead-letter kuyruğuna ayıran Terraform tanımlı SQS, Lambda ve SNS hattı.",
+    "Bildirim gecikse bile siparişi kabul eden bir hat. Terraform ile tanımlı SQS, Lambda ve SNS; geçici hatalar yeniden denenir, üç denemeden sonra mesaj dead-letter kuyruğuna alınır.",
   kind: "Vaka çalışması",
   diagram: {
-    alt: "Sipariş güvenilirliği mimarisi: yerel üretici betikleri SQS sipariş kuyruğuna yazar, Lambda toplu işi işler, SNS kabul edilen siparişleri duyurur, üç alımdan sonra başarısız mesajlar dead-letter kuyruğuna geçer, CloudWatch Logs sonucu kaydeder.",
+    alt: "Sipariş güvenilirliği mimarisi: yerel gönderici betikler SQS sipariş kuyruğuna yazar, Lambda toplu işi işler, SNS kabul edilen siparişleri duyurur, üç alımdan sonra başarısız mesajlar dead-letter kuyruğuna geçer, CloudWatch Logs sonucu kaydeder.",
     caption:
-      "Yerel betikler ödeme adımının yerini tutar. SQS siparişi tamponlar, tek Lambda doğrular ve bildirir, dead-letter kuyruğu üç denemeden sonra hâlâ düşen mesajı ayırır.",
+      "Yerel betikler ödeme adımının yerini tutuyor. SQS siparişi bekletir, tek bir Lambda doğrular ve bildirir; üç denemeden sonra hâlâ düşen mesaj dead-letter kuyruğuna ayrılır.",
   },
   coverImage: {
-    alt: "Sipariş güvenilirliği mimarisi: yerel üretici betikleri SQS sipariş kuyruğuna yazar, Lambda toplu işi işler, SNS kabul edilen siparişleri duyurur, üç alımdan sonra başarısız mesajlar dead-letter kuyruğuna geçer, CloudWatch Logs sonucu kaydeder.",
+    alt: "Sipariş güvenilirliği mimarisi: yerel gönderici betikler SQS sipariş kuyruğuna yazar, Lambda toplu işi işler, SNS kabul edilen siparişleri duyurur, üç alımdan sonra başarısız mesajlar dead-letter kuyruğuna geçer, CloudWatch Logs sonucu kaydeder.",
   },
   screenshots: [
     {
-      alt: "Üretici betiklerinin terminal çıktısı: 500 siparişlik koşunun sonu, ardından kuyruğa kabul edilen başarısız bir sipariş ve SQS mesaj kimliği.",
+      alt: "Gönderici betiklerin terminal çıktısı: 500 siparişlik koşunun sonu, ardından kuyruğa kabul edilen başarısız bir sipariş ve SQS mesaj kimliği.",
       caption:
-        "SQS mesaj kimliğini ancak mesajı kabul ettikten sonra döner. 500 siparişlik patlama da simüle edilen hata da üretici isteğinin içinde değil, kuyrukta biter.",
+        "SQS, mesaj kimliğini ancak mesajı kabul ettikten sonra döner. 500 siparişlik yük de simüle ettiğim hata da gönderici isteğinin içinde değil, kuyrukta biter.",
     },
     {
       alt: "eu-central-1’deki standart sipariş kuyruğunun Amazon SQS konsolu: SQS yönetimli şifreleme, dört günlük saklama, 60 saniyelik görünürlük zaman aşımı ve açık dead-letter kuyruğu.",
       caption:
-        "Lambda başarılı mesajları sildikten sonra sipariş kuyruğu. Görünür sayı sıfır çünkü işleme betikle aynı hızda kaldı.",
+        "Lambda başarılı mesajları sildikten sonra sipariş kuyruğu. Görünür sayı sıfır; işleme betikle aynı hızda kaldı.",
     },
     {
       alt: "Sipariş kuyruğunda etkin SQS olay kaynağı eşlemesi olan Lambda işlevi özeti.",
       caption:
-        "Sipariş kuyruğunun tek tüketicisi bu işlev. Eşleme açık; dead-letter kuyruğunun tetikleyicisi yok.",
+        "Sipariş kuyruğunu yalnızca bu işlev tüketiyor. Eşleme açık; dead-letter kuyruğunda tetikleyici yok.",
     },
     {
       alt: "Kabul edilen siparişler için JSON satırları gösteren CloudWatch Logs akışı; sipariş kimliği ve SQS mesaj kimliği var, müşteri e-postası yok.",
@@ -68,77 +68,77 @@ const ecommerce: ProjectCopy = {
     {
       alt: "Lambda İzleme sekmesi: 509 çağrı, yüzde 100 başarı, sıfır throttle, en fazla 5 eşzamanlı çalışma, Errors sıfır.",
       caption:
-        "Bilinçli hata sırasında Errors sıfır kaldı çünkü işlev bunu kısmi toplu öğe hatası olarak döndürdü. Kanıt log satırı ve dead-letter kuyruğu.",
+        "Bilinçli hatada Errors sıfır kaldı; işlev bunu kısmi toplu öğe hatası olarak döndürdü. Kanıt log satırı ve dead-letter kuyruğu.",
     },
     {
-      alt: "500 siparişlik patlamada sipariş kuyruğu izlemesi: gönderilen, alınan ve silinen sayılar birlikte yükselirken görünür mesajlar sıfıra yakın, en eski mesajın yaşı yaklaşık 2,7 dakika.",
+      alt: "500 siparişlik yükte sipariş kuyruğu izlemesi: gönderilen, alınan ve silinen sayılar birlikte yükselirken görünür mesajlar sıfıra yakın, en eski mesajın yaşı yaklaşık 2,7 dakika.",
       caption:
-        "Lambda üreticiye yetiştiği için görünür mesaj birikmedi. En eski mesajın yaşı yine de hareket etti; siparişler tamponlandı sonra boşaltıldı.",
+        "Lambda göndericiye yetiştiği için görünür mesaj birikmedi. En eski mesajın yaşı yine de hareket etti; siparişler kuyrukta bekleyip sonra boşaldı.",
     },
     {
       alt: "Dead-letter kuyruğu yapılandırması: 14 gün saklama, yalnızca kaynak kuyruktan redrive, Lambda tetikleyicisi yok.",
       caption:
-        "Dead-letter kuyruğunu kimse otomatik tüketmiyor. Kurtarma, neden düzeltildikten sonra operatör işidir.",
+        "Dead-letter kuyruğunu kimse otomatik tüketmiyor. Kurtarma, neden düzeldikten sonra operatörün işi.",
     },
     {
       alt: "Simüle edilen hatadan sonra dead-letter kuyruğu izlemesi: görünür mesaj 1’e çıkar, yaş yükselir, alınan ve silinen sayılar sıfır kalır.",
-      caption: "Zehirli mesaj dead-letter kuyruğunda bekledi. Kimse onu otomatik olarak işlemeye geri koymadı.",
+      caption: "Sürekli hata veren mesaj dead-letter kuyruğunda bekledi. Kimse onu otomatik olarak yeniden işlemeye sokmadı.",
     },
   ],
   stack: [
-    { name: "Amazon SQS Standard", purpose: "Kalıcı sipariş tamponu. Üretici SQS JSON’u kabul edince biter; işleme sonra olur" },
-    { name: "SQS dead-letter kuyruğu", purpose: "Üç başarısız alımdan sonra mesajı 14 gün tutar. Tüketici yok; kurtarma bilinçli" },
-    { name: "AWS Lambda order-processor", purpose: "Node.js 22: siparişi doğrula, SNS’e yayınla, yalnızca başarısız kayıtları toplu yanıtta bildir" },
-    { name: "Amazon SNS", purpose: "Doğrulamayı geçmiş siparişi duyurur. E-posta `sns_email_endpoint` verilmedikçe kapalı" },
-    { name: "CloudWatch Logs", purpose: "Sipariş kimliği, mesaj kimliği ve sonuç ile JSON satırları. 14 gün saklama. Nöbetçi olmadığı için alarm yok" },
-    { name: "IAM execution role", purpose: "Sipariş kuyruğunu tüket, konuya yayınla, bu işlevin logunu yaz. Dead-letter kuyruğunu okuyamaz" },
+    { name: "Amazon SQS Standard", purpose: "Kalıcı sipariş tamponu. Gönderici, SQS JSON’u kabul edince işini bitirir; işleme sonra gelir" },
+    { name: "SQS dead-letter kuyruğu", purpose: "Üç başarısız alımdan sonra mesajı 14 gün tutar. Tüketici yok; kurtarma bilinçli bir adım" },
+    { name: "AWS Lambda order-processor", purpose: "Node.js 22: siparişi doğrular, SNS’e yayınlar, yalnızca başarısız kayıtları toplu yanıtta bildirir" },
+    { name: "Amazon SNS", purpose: "Doğrulamayı geçen siparişi duyurur. E-posta, `sns_email_endpoint` verilmedikçe kapalı" },
+    { name: "CloudWatch Logs", purpose: "Sipariş kimliği, mesaj kimliği ve sonuç içeren JSON satırları. 14 gün saklama. Nöbetçi olmadığı için alarm yok" },
+    { name: "IAM execution role", purpose: "Sipariş kuyruğunu tüketir, konuya yayınlar, bu işlevin logunu yazar. Dead-letter kuyruğunu okuyamaz" },
     { name: "Terraform", purpose: "Kuyruk, DLQ, Lambda, SNS, IAM ve log grubunu `eu-central-1` içinde tanımlar. State ve tfvars git’te yok" },
-    { name: "Yerel üretici betikleri", purpose: "Ödeme adımının yerini tutar. Yalnızca `sqs:SendMessage`, kimlik AWS CLI zincirinden, depoda anahtar yok" },
+    { name: "Yerel gönderici betikler", purpose: "Ödeme adımının yerini tutar. Yalnızca `sqs:SendMessage`; kimlik AWS CLI zincirinden, depoda anahtar yok" },
   ],
   sections: {
     overview: [
       {
         type: "paragraph",
-        text: "Bir e-ticaret şirketi bildirim veya depo işlemi yavaşken siparişi yine kabul edebilmeli. Bu laboratuvar senkron bir sipariş akışını küçük bir asenkron hatla değiştirir: SQS siparişi tamponlar, tek Lambda işler, SNS kabulü duyurur, üç denemeden sonra hâlâ düşen mesaj dead-letter kuyruğuna ayrılır.",
+        text: "Bir e-ticaret şirketi, bildirim veya depo işlemi yavaşlasa bile siparişi kabul edebilmeli. Bu çalışmada senkron bir sipariş akışını küçük bir asenkron hatla değiştirdim: SQS siparişi bekletir, tek bir Lambda işler, SNS kabulü duyurur; üç denemeden sonra hâlâ düşen mesaj dead-letter kuyruğuna ayrılır.",
       },
       {
         type: "paragraph",
-        text: "Yığın Terraform ile tanımlanır ve `eu-central-1` içinde kurulur. Ödeme arayüzü, ödeme geçidi veya depo sistemi yok. Üretici yerel bir betik; normal yük, 500 siparişlik patlama ve bilinçli bir işleme hatası altında güvenilirlik davranışını göstermek için yeterli.",
+        text: "Altyapıyı Terraform ile tanımladım ve `eu-central-1` içinde kurdum. Ödeme arayüzü, ödeme geçidi veya depo sistemi yok. Gönderici yerel bir betik; normal yük, 500 siparişlik ani artış ve bilinçli bir işleme hatası altında hattın nasıl davrandığını göstermek için yeterli.",
       },
     ],
     problem: [
       {
         type: "paragraph",
-        text: "Black Friday gibi kısa ve yoğun bir olayda sipariş alma, müşteri bildirimi ve depo teslimi çoğu zaman tek isteğin içinde yürür. Bu adımlar birlikte başarır veya birlikte düşer. Alt sistemdeki bir zaman aşımı, işin sonra bitirebileceği bir siparişi de düşürür; patlama her bağımlılığa aynı anda ulaşır; zehirli mesaj sağlıklı siparişlerle aynı yolda yeniden denenir.",
+        text: "Black Friday gibi kısa ve yoğun bir dönemde sipariş alma, müşteri bildirimi ve depo teslimi çoğu zaman tek isteğin içinde yürür. Bu adımlar birlikte başarır ya da birlikte düşer. Alt sistemdeki bir zaman aşımı, aslında sonra da bitirilebilecek bir siparişi düşürür; ani yük her bağımlılığa aynı anda gider; sürekli hata veren mesaj sağlıklı siparişlerle aynı yolda yeniden denenir.",
       },
       {
         type: "table",
-        columns: ["İhtiyaç", "Laboratuvar bunu nasıl gösterir"],
+        columns: ["İhtiyaç", "Bu çalışmada nasıl gösterdim"],
         rows: [
-          ["Alım, alt sistem hatasında ayakta kalır", "SQS mesajı Lambda SNS’e yayınlamadan önce kabul eder. Üretici SNS’i beklemez"],
-          ["Patlama bir tamponda bekler", "500 sipariş tek tek gönderilir; işlev yetişirken kuyruk onları emer"],
-          ["Geçici hatalar kişi olmadan yeniden denenir", "Görünürlük zaman aşımı 60 saniye, en fazla alma sayısı 3"],
-          ["Kalıcı hatalar ana kuyruğu terk eder", "Üç alımdan sonra SQS mesajı tüketicisiz dead-letter kuyruğuna taşır"],
+          ["Alım, alt sistem hatasında ayakta kalır", "SQS mesajı, Lambda SNS’e yayınlamadan önce kabul eder. Gönderici SNS’i beklemez"],
+          ["Ani yük bir tamponda bekler", "500 sipariş tek tek gider; işlev yetişirken kuyruk onları emer"],
+          ["Geçici hatalar kimse müdahale etmeden yeniden denenir", "Görünürlük zaman aşımı 60 saniye, en fazla alma sayısı 3"],
+          ["Kalıcı hatalar ana kuyruğu terk eder", "Üç alımdan sonra SQS mesajı, tüketicisi olmayan dead-letter kuyruğuna taşır"],
           ["Operatör birikimi ve hataları görür", "Kuyruk derinliği, en eski mesajın yaşı ve JSON loglar. Yakalanmış bir hatanın kanıtı Lambda `Errors` değil"],
         ],
       },
       {
         type: "paragraph",
-        text: "Gereksinim tam bir ticaret platformundan dar. İşlev siparişi doğrular ve bildirim yayınlar. Tampon, asenkron işleme, kısmi toplu hata, yeniden deneme, dead-letter kuyruğu ve operasyonel görünürlük için bu yeterli.",
+        text: "Kapsam tam bir ticaret platformundan dar. İşlev siparişi doğrular ve bildirim yayınlar. Tampon, asenkron işleme, kısmi toplu hata, yeniden deneme, dead-letter kuyruğu ve operasyonel görünürlük için bu yeterli.",
       },
     ],
     architecture: [
       {
         type: "paragraph",
-        text: "Yerel betikler ödeme servisinin yerini tutar. Yalnızca `sqs:SendMessage` gerekir. SQS JSON siparişi sakladıktan sonra olay kaynağı eşlemesi işlemciyi en fazla 10 mesajlık toplu işle çağırır. Geçerli sipariş SNS’e sipariş kimliği, ürün, adet, tutar ve `ACCEPTED` durumuyla yayınlanır. Yayınlanan mesajda müşteri e-postası yoktur.",
+        text: "Yerel betikler ödeme servisinin yerini tutuyor. Yalnızca `sqs:SendMessage` gerekir. SQS JSON siparişi sakladıktan sonra olay kaynağı eşlemesi işlemciyi en fazla 10 mesajlık toplu işle çağırır. Geçerli sipariş SNS’e sipariş kimliği, ürün, adet, tutar ve `ACCEPTED` durumuyla gider. Yayınlanan mesajda müşteri e-postası yoktur.",
       },
       { type: "heading", text: "Sağlıklı siparişin yolu" },
       {
         type: "list",
         ordered: true,
         items: [
-          "`scripts/send-orders.js` standart sipariş kuyruğuna `SendMessage` çağırır. Betiğin işi SQS mesajı kabul edince biter.",
-          "Kuyruk mesajı dört güne kadar saklar. İşleme yetişirken başka üreticiler göndermeye devam edebilir.",
+          "`scripts/send-orders.js` standart sipariş kuyruğuna `SendMessage` çağırır. Betiğin işi, SQS mesajı kabul edince biter.",
+          "Kuyruk mesajı dört güne kadar saklar. İşleme yetişirken başka göndericiler yazmaya devam edebilir.",
           "Olay kaynağı eşlemesi işlevi en fazla 10 mesajla çağırır.",
           "Her kayıt için işlev gövdeyi ayrıştırır, alanları doğrular ve bir SNS mesajı yayınlar.",
           "İşlev o kayıt için hata kimliği döndürmez. Lambda onu kuyruktan siler.",
@@ -162,7 +162,7 @@ const ecommerce: ProjectCopy = {
       {
         type: "code",
         language: "json",
-        caption: "Üretici gövdesi. simulateFailure laboratuvar anahtarıdır; üretim trafiği kullanmamalı",
+        caption: "Gönderici gövdesi. simulateFailure yalnızca bu çalışma içindir; gerçek trafik kullanmamalı",
         code: `{
   "orderId": "ORD-1001",
   "customerEmail": "customer@example.com",
@@ -190,17 +190,17 @@ const ecommerce: ProjectCopy = {
       },
       {
         type: "paragraph",
-        text: "Kuyruk standart kuyruktur, FIFO değil. SQS Standard aynı mesajı birden fazla teslim edebilir. İşlev bir sipariş kimliği için bildirim yayınladığını hatırlamaz. Başarılı bir `Publish` sonrası zaman aşımı ikinci bir bildirim gönderebilir. Tam olarak bir kez işleme kalıcı bir idempotency kaydı ister; bu proje o gereksinimi yazar, kuyruğun bunu verdiğini iddia etmez.",
+        text: "Kuyruk standart kuyruktur, FIFO değil. SQS Standard aynı mesajı birden fazla teslim edebilir. İşlev, bir sipariş kimliği için bildirim yayınladığını hatırlamaz. Başarılı bir `Publish` sonrası zaman aşımı ikinci bir bildirim üretebilir. Tam olarak bir kez işlemek kalıcı bir idempotency kaydı ister; bu projede o ihtiyacı yazıyorum, kuyruğun bunu verdiğini iddia etmiyorum.",
       },
     ],
     implementation: [
       {
         type: "paragraph",
-        text: "Terraform kuyrukları, IAM rolünü, Lambda’yı, SNS konusunu ve log grubunu oluşturur. Kaynak adları varsayılan olarak `ecommerce-order-dev`. Lambda log grubu Terraform’da `/aws/lambda/<işlev-adı>` altında yaratılır; işlevin log grubu oluşturma iznine ihtiyacı yoktur. Dağıtım paketi yalnızca `index.js`; Node.js 22 çalışma zamanı AWS SDK for JavaScript v3’ü zaten içerir.",
+        text: "Terraform kuyrukları, IAM rolünü, Lambda’yı, SNS konusunu ve log grubunu oluşturur. Kaynak adları varsayılan olarak `ecommerce-order-dev`. Lambda log grubu Terraform’da `/aws/lambda/<işlev-adı>` altında yaratılır; işlevin log grubu oluşturma iznine ihtiyacı yoktur. Dağıtım paketinde yalnızca `index.js` var; Node.js 22 çalışma zamanı AWS SDK for JavaScript v3’ü zaten içerir.",
       },
       {
         type: "paragraph",
-        text: "İşleyici başarısız siparişi başarılı bir çağrının içinde bildirir. Bu yüzden simüle edilen hatada Lambda `Errors` metriği sıfır kalır. Kanıt log satırı ve dead-letter kuyruğudur, Lambda hata sayısı değil.",
+        text: "İşleyici başarısız siparişi başarılı bir çağrının içinde bildirir. Bu yüzden simüle ettiğim hatada Lambda `Errors` metriği sıfır kalır. Kanıt log satırı ve dead-letter kuyruğudur; Lambda hata sayısı değil.",
       },
       {
         type: "code",
@@ -238,52 +238,52 @@ const ecommerce: ProjectCopy = {
       { type: "heading", text: "Daha uzun bir istek değil, asenkron ve ayrık" },
       {
         type: "paragraph",
-        text: "Senkron çağrı zincirinin bir avantajı var: çağıran, istek bitmeden nihai sonucu öğrenir. O zaman en yavaş bağımlılık verimi belirler ve tek bir zaman aşımı başarısız sipariş olur. Burada üretici SQS mesajı kabul edince biter. Müşteri aynı çağrıda “bildirim gitti” yanıtı almaz ve standart kuyruk aynı mesajı birden fazla teslim edebilir. Satış olayında siparişi tutmak ve hatayı ayırmak, her alt adımı orijinal istekte cevaplamaktan daha önemlidir.",
+        text: "Senkron çağrı zincirinin bir avantajı var: çağıran, istek bitmeden nihai sonucu öğrenir. O zaman en yavaş bağımlılık verimi belirler ve tek bir zaman aşımı başarısız sipariş olur. Burada gönderici, SQS mesajı kabul edince işini bitirir. Müşteri aynı çağrıda “bildirim gitti” yanıtı almaz; standart kuyruk aynı mesajı birden fazla teslim edebilir. Satış yoğunluğunda siparişi tutmak ve hatayı ayırmak, her alt adımı orijinal istekte cevaplamaktan daha önemli.",
       },
       { type: "heading", text: "FIFO yerine SQS Standard" },
       {
         type: "paragraph",
-        text: "FIFO sıralama ve bir tekilleştirme penceresi ekler, verimi düşürür. Bu problem patlamayı emmek ve kötü mesajı ayırmak; müşteri siparişlerini sıkı sırada işlemek değil. FIFO tekilleştirmesi SNS yayınını da tam olarak bir kez yapmaz: işlev yayınlayıp mesajı silmeden çökerse SQS aynı mesajı yine teslim eder. Standart kuyruk en az bir kez teslimi görünür kılar.",
+        text: "FIFO sıralama ve bir tekilleştirme penceresi ekler, verimi düşürür. Bu problem ani yükü emmek ve kötü mesajı ayırmak; müşteri siparişlerini sıkı sırada işlemek değil. FIFO tekilleştirmesi SNS yayınını da tam olarak bir kez yapmaz: işlev yayınlayıp mesajı silmeden çökerse SQS aynı mesajı yine teslim eder. Standart kuyruk en az bir kez teslimi görünür kılar.",
       },
       { type: "heading", text: "Dead-letter kuyruğu, en fazla 3 alma" },
       {
         type: "paragraph",
-        text: "Üç alma kısa bir işleme hatasını karşılar. 60 saniyelik görünürlük zaman aşımı denemeleri sıkı bir döngü yerine birkaç dakikaya yayar. Dead-letter’da 14 gün operatöre inceleme süresi verir. O kuyrukta otomatik tüketici zehirli mesajı yeniden işlemeye sokar.",
+        text: "Üç alma, kısa bir işleme hatasını karşılar. 60 saniyelik görünürlük zaman aşımı denemeleri sıkı bir döngü yerine birkaç dakikaya yayar. Dead-letter’da 14 gün, operatöre inceleme süresi verir. O kuyrukta otomatik tüketici, sürekli hata veren mesajı yeniden işlemeye sokar.",
       },
       { type: "heading", text: "Tek Lambda ve kısmi toplu yanıt" },
       {
         type: "paragraph",
-        text: "İş adımı doğrulama artı bir bildirim. İkinci işlev, ikinci kuyruk veya Step Functions, korunacak ikinci bir iş sistemi olmadan parça ekler. On mesajlık çağrının tümünü düşürmek iyi siparişleri de yeniden dener ve onları yeniden yayınlayabilir. `ReportBatchItemFailures` yalnızca başarısız mesajı dener. İşlev VPC’de değil; NAT Gateway yok.",
+        text: "İş adımı doğrulama ve bir bildirim. İkinci işlev, ikinci kuyruk veya Step Functions, korunacak ikinci bir iş sistemi olmadan parça ekler. On mesajlık çağrının tümünü düşürmek iyi siparişleri de yeniden dener ve onları yeniden yayınlayabilir. `ReportBatchItemFailures` yalnızca başarısız mesajı dener. İşlev VPC’de değil; NAT Gateway yok.",
       },
       { type: "heading", text: "Başka bir kuyruk yerine SNS" },
       {
         type: "paragraph",
-        text: "Kuyruk başka bir işçi ve başka bir yeniden deneme politikası demektir. Bildirim, doğrulamayı geçmiş bir sipariş hakkındaki bir gerçektir. EventBridge birçok ürünün geniş bir olay yolunu süzmesi gerektiğinde uyar; bu laboratuvarın bir üreticisi ve bir olay tipi var.",
+        text: "Kuyruk başka bir işçi ve başka bir yeniden deneme politikası demektir. Bildirim, doğrulamayı geçmiş bir sipariş hakkındaki bir gerçektir. EventBridge birçok ürünün geniş bir olay yolunu süzmesi gerektiğinde uygundur; bu çalışmada bir gönderici ve bir olay tipi var.",
       },
       { type: "heading", text: "Idempotency yazıldı, inşa edilmedi" },
       {
         type: "paragraph",
-        text: "Üretim işlemcisi bildirimi nihai saymadan önce sipariş kimliğini kalıcı bir depoda kaydeder. Bunun alışılmış AWS aracı DynamoDB. Tabloyu dışarıda bırakmak kalan boşluğu açık tutar: bu hat aynı sipariş için iki bildirim üretebilir. Yarım bırakılmış bir kilit tam olarak bir kez işlemeye benzer.",
+        text: "Üretimde işlemci, bildirimi nihai saymadan önce sipariş kimliğini kalıcı bir depoda kaydeder. Bunun alışılmış AWS aracı DynamoDB. Tabloyu dışarıda bırakmak kalan boşluğu açık tutar: bu hat aynı sipariş için iki bildirim üretebilir. Yarım bırakılmış bir kilit, tam olarak bir kez işlemeye benzemez.",
       },
     ],
     testing: [
       {
         type: "paragraph",
-        text: "Komutlar 10 geçerli sipariş, sonra 500, sonra `simulateFailure: true` olan bir sipariş gönderdi. SQS Standard aynı mesajı birden fazla teslim edebilir; bir sipariş için iki bildirim başarısız test değildir.",
+        text: "Komutlar 10 geçerli sipariş, sonra 500, sonra `simulateFailure: true` olan bir sipariş gönderdi. SQS Standard aynı mesajı birden fazla teslim edebilir; bir sipariş için iki bildirim, testi başarısız saymaz.",
       },
       {
         type: "table",
         columns: ["Senaryo", "Komut", "Koşunun gösterdiği"],
         rows: [
           ["A — normal işleme", "`node send-orders.js 10`", "Mesaj başına bir `accepted` log satırı; ana kuyruk yaklaşık sıfır görünüre döndü; dead-letter boş kaldı"],
-          ["B — trafik patlaması", "`node send-orders.js 500`", "Lambda 509 çağrı, %100 başarı, sıfır throttle, tepe eşzamanlılık 5, ortalama süre yaklaşık 100 ms. Görünür mesaj grafiği sıfıra yakındı; en eski mesajın yaşı yine de yaklaşık 2,7 dakikaya çıktı"],
+          ["B — ani yük", "`node send-orders.js 500`", "Lambda 509 çağrı, %100 başarı, sıfır throttle, tepe eşzamanlılık 5, ortalama süre yaklaşık 100 ms. Görünür mesaj grafiği sıfıra yakındı; en eski mesajın yaşı yine de yaklaşık 2,7 dakikaya çıktı"],
           ["C — işleme hatası", "`node send-failed-order.js`", "Betik yine `submitted` yazdı. Üç alımdan sonra mesaj `ecommerce-order-dev-order-dlq` içindeydi. Lambda `Errors` sıfır kaldı"],
-          ["D — kurtarma", "İncele, sonra sil veya redrive et", "Yönetilen redrive gövdeyi değiştirmeden kopyalar. `simulateFailure` hâlâ `true` iken redrive üç kez daha düşer. Laboratuvar mesajını inceledikten sonra sil"],
+          ["D — kurtarma", "İncele, sonra sil veya redrive et", "Yönetilen redrive gövdeyi değiştirmeden kopyalar. `simulateFailure` hâlâ `true` iken redrive üç kez daha düşer. Test mesajını inceledikten sonra sil"],
         ],
       },
       {
         type: "paragraph",
-        text: "Kuyruk boşken `NumberOfEmptyReceives` yükselir çünkü olay kaynağı eşlemesi işlenecek bir şey yokken de SQS’i tarar. Boş alma başarısız sipariş değildir. Üretici siparişleri tek tek gönderir ve her sipariş onlarca milisaniye sürer; Lambda betiğe yetişti. Görünür mesaj birikimi üretici tüketiciden hızlıyken oluşur; burada işe yarayan kanıt gönderilen, alınan ve silinen sayıların birlikte yükselmesi.",
+        text: "Kuyruk boşken `NumberOfEmptyReceives` yükselir çünkü olay kaynağı eşlemesi işlenecek bir şey yokken de SQS’i tarar. Boş alma, başarısız sipariş değildir. Gönderici siparişleri tek tek yazar ve her sipariş onlarca milisaniye sürer; Lambda betiğe yetişti. Görünür mesaj birikimi, gönderici tüketiciden hızlıyken oluşur; burada işe yarayan kanıt, gönderilen, alınan ve silinen sayıların birlikte yükselmesi.",
       },
     ],
     security: [
@@ -296,7 +296,7 @@ const ecommerce: ProjectCopy = {
           "Kuyruk, dead-letter kuyruğu ve konu hesaba özel. Genel kuyruk politikası yok, `Principal: \"*\"` yok.",
           "Siparişler dururken SQS yönetimli şifreleme ile korunur, müşteri yönetimli KMS anahtarı değil.",
           "İşlev müşteri e-postasını veya ham gövdeyi loglamaz. SNS de e-postayı çıkarır. Adres yine doğrulanır ki bozuk yük reddedilsin.",
-          "`simulateFailure` mesaj gövdesindeki bir laboratuvar kontrolüdür. Kuyruğa gönderebilen herkes onu açabilir. Yetkilendirme değildir; gerçek siparişlerden önce kaldırılmalıdır.",
+          "`simulateFailure` mesaj gövdesindeki bir test kontrolüdür. Kuyruğa gönderebilen herkes onu açabilir. Yetkilendirme değildir; gerçek siparişlerden önce kaldırılmalıdır.",
         ],
       },
       {
@@ -311,7 +311,7 @@ const ecommerce: ProjectCopy = {
           "Kabul ile işleme ayrı adımlar. SQS, işlevin sonra reddedeceği bir sipariş için mesaj kimliği dönebilir.",
           "Yakalanmış hata Lambda hatası değildir. Kanıt olarak `Errors` değil log satırı ve dead-letter kuyruğunu kullan.",
           "SQS Standard en az bir kez teslim eder. Başarılı bir SNS yayınından sonra zaman aşımı aynı siparişi yeniden işleyebilir.",
-          "FIFO bildirimi tam olarak bir kez yapmazdı ve bu laboratuvarın göstermek istediği dersi gizlerdi.",
+          "FIFO bildirimi tam olarak bir kez yapmazdı ve bu çalışmanın göstermek istediği dersi gizlerdi.",
           "Boş alma tarama, başarısız sipariş değil.",
           "Kurtarma bir operasyon, platformun başka bir parçası değil. Redrive için ek kuyruk veya işlev eklenmedi.",
         ],
@@ -335,7 +335,7 @@ const ecommerce: ProjectCopy = {
 const sip: ProjectCopy = {
   title: "AWS üzerinde sunucusuz görüntü işleme",
   summary:
-    "Statik bir sayfa JPEG, PNG veya WebP’yi S3’e yükler. Tek bir Lambda işlevi ikinci bir kovaya küçük resim ve daha küçük bir WebP yazar. Uygulama sunucusu yoktur; tarayıcı uzun ömürlü AWS anahtarı tutmaz.",
+    "Statik bir sayfa JPEG, PNG veya WebP dosyasını S3’e yükler. Tek bir Lambda, ikinci kovaya küçük resim ve daha küçük bir WebP yazar. Uygulama sunucusu yok; tarayıcıda kalıcı AWS anahtarı da yok.",
   kind: "Vaka çalışması",
   screenshots: [
     {
@@ -353,20 +353,20 @@ const sip: ProjectCopy = {
     alt: "İşlemeden sonra statik site: 272 KB JPEG, 300 x 200 küçük resme 14,6 KB ve 960 x 640 WebP’ye 155 KB dönüştü; çıktı nesne anahtarları sayfada.",
   },
   stack: [
-    { name: "S3 girdi kovası", purpose: "`uploads/` altında özel orijinaller. O önekte Object Created işi başlatan tek olay" },
-    { name: "S3 çıktı kovası", purpose: "Özel `thumbnails/` ve `optimized/` nesneleri, olay bildirimi yok; sonuçlar işleve geri giremez" },
+    { name: "S3 girdi kovası", purpose: "`uploads/` altında özel orijinaller. O önekte Object Created, işi başlatan tek olay" },
+    { name: "S3 çıktı kovası", purpose: "Özel `thumbnails/` ve `optimized/` nesneleri; olay bildirimi yok, sonuçlar işleve geri giremez" },
     { name: "S3 site kovası", purpose: "Sayfa, stil ve istemci için statik barındırma. Genel okuma bu dosyalarla sınırlı" },
-    { name: "Lambda process-image", purpose: "arm64 üzerinde tek Node.js işlevi: bir nesne indir, iki WebP türev yaz, sonucu logla" },
+    { name: "Lambda process-image", purpose: "arm64 üzerinde tek Node.js işlevi: bir nesne indirir, iki WebP türev yazar, sonucu loglar" },
     { name: "Sharp", purpose: "300×300 içinde küçük resim, 1200 px genişlik, WebP kalite 80, yeniden boyuttan önce EXIF döndürme" },
     { name: "Cognito identity pool", purpose: "Kısa ömürlü kimlikle değişen misafir kimlikleri. JavaScript’te erişim anahtarı yok" },
-    { name: "IAM", purpose: "İşlev ve tarayıcı için ayrı roller, her biri gerçekten dokunduğu önekle sınırlı" },
+    { name: "IAM", purpose: "İşlev ve tarayıcı için ayrı roller; her biri gerçekten dokunduğu önekle sınırlı" },
     { name: "CloudWatch Logs", purpose: "7 gün tutulan işlev logları: anahtar, hata adı, süre ve bellek" },
   ],
   sections: {
     overview: [
       {
         type: "paragraph",
-        text: "Bu proje özellik yazıldıktan sonraki bulut işiyle ilgili: bir isteğe nasıl güvenilir, veri nerede durabilir, iş varken ne çalışır, kimse kullanmazken maliyeti nedir.",
+        text: "Bu proje, özellik yazıldıktan sonraki bulut işiyle ilgili: bir isteğe nasıl güvenilir, veri nerede durabilir, iş varken ne çalışır, kimse kullanmazken maliyeti nedir.",
       },
       {
         type: "paragraph",
@@ -389,7 +389,7 @@ const sip: ProjectCopy = {
     architecture: [
       {
         type: "paragraph",
-        text: "Site üçüncü bir kovada durur çünkü girdi ve çıktı kovaları genel erişimi engeller. Genel HTML okumayı özel görüntülerle karıştırmak görüntü kovalarını zayıflatır.",
+        text: "Site üçüncü bir kovada duruyor çünkü girdi ve çıktı kovaları genel erişimi engeller. Genel HTML okumayı özel görüntülerle karıştırmak, görüntü kovalarını zayıflatır.",
       },
       { type: "heading", text: "İstek yolu" },
       {
@@ -411,18 +411,18 @@ const sip: ProjectCopy = {
       },
       {
         type: "paragraph",
-        text: "Kimlik `crypto.getRandomValues` ile gelir çünkü S3 site uçları HTTP’dir ve `crypto.randomUUID` yalnızca güvenli bağlamda vardır.",
+        text: "Kimlik `crypto.getRandomValues` ile üretilir çünkü S3 site uçları HTTP’dir ve `crypto.randomUUID` yalnızca güvenli bağlamda vardır.",
       },
       { type: "heading", text: "Bu tasarımın dışarıda bıraktığı" },
       {
         type: "paragraph",
-        text: "API Gateway, ikinci bir Lambda, DynamoDB ve uygulama sunucusu bu akış için gerekmez. İş durumu iki çıktı nesnesinin varlığıdır. Ön imzalı URL API’si de sağlamdır ama ek işlev ve API Gateway ister; bu projenin sınırı dışında. Depodaki hiçbir şey AWS kaynağı yaratmaz; kaynaklar konsolda yaratıldı.",
+        text: "API Gateway, ikinci bir Lambda, DynamoDB ve uygulama sunucusu bu akış için gerekmez. İş durumu, iki çıktı nesnesinin varlığıdır. Ön imzalı URL API’si de sağlamdır ama ek işlev ve API Gateway ister; bu projenin sınırı dışında. Depodaki hiçbir şey AWS kaynağı yaratmaz; kaynakları konsolda oluşturdum.",
       },
     ],
     implementation: [
       {
         type: "paragraph",
-        text: "İşlev arm64 üzerinde Node.js 26.x, Zip paketi. İşleyici `index.handler`. `OUTPUT_BUCKET` `sip-output-a7k2`. Sharp paketleme anında Linux arm64 için kurulur ki Lambda ikilisi macOS derlemesi olmasın.",
+        text: "İşlev arm64 üzerinde Node.js 26.x, Zip paketi. İşleyici `index.handler`. `OUTPUT_BUCKET` `sip-output-a7k2`. Sharp, paketleme anında Linux arm64 için kurulur ki Lambda ikilisi macOS derlemesi olmasın.",
       },
       {
         type: "paragraph",
@@ -454,19 +454,19 @@ const sip: ProjectCopy = {
       },
       {
         type: "paragraph",
-        text: "Sayfa Cognito’dan kimlik istemeden önce görüntü olmayanları ve 10 MB üzerini reddeder. Beklerken HeadObject’in 403 veya 404 dönmesi henüz hazır değil demektir: misafir rolünde `ListBucket` yoktur ve listeleme yasakken S3 eksik nesne için bu durumları kullanır. Yoklama en fazla 60 saniye sürer.",
+        text: "Sayfa, Cognito’dan kimlik istemeden önce görüntü olmayanları ve 10 MB üzerini reddeder. Beklerken HeadObject’in 403 veya 404 dönmesi henüz hazır değil demektir: misafir rolünde `ListBucket` yoktur ve listeleme yasakken S3 eksik nesne için bu durumları kullanır. Yoklama en fazla 60 saniye sürer.",
       },
     ],
     decisions: [
       { type: "heading", text: "Tek değil, iki görüntü kovası" },
       {
         type: "paragraph",
-        text: "Girdiyi çıktıdan ayırmak hattın sonlanmasını sağlar. Çıktı kovasında olay bildirimi yoktur; işlev ayrıca olay kovası çıktı kovasıysa yok sayar ki sonradan konsol değişikliği döngü yaratmasın.",
+        text: "Girdiyi çıktıdan ayırmak, hattın kendi kendini tetiklemesini engeller. Çıktı kovasında olay bildirimi yoktur; işlev ayrıca olay kovası çıktı kovasıysa yok sayar ki sonradan konsol değişikliği döngü yaratmasın.",
       },
       { type: "heading", text: "JavaScript’te anahtar yerine Cognito misafirleri" },
       {
         type: "paragraph",
-        text: "Sayfadaki IAM erişim anahtarları reddedildi. Genel `PutObject` kova politikası reddedildi. API Gateway artı ön imzalı URL için ikinci Lambda, API zaten varken sağlam bir tasarımdır; bu proje o yüzeyi eklemez. Ön yüzdeki identity pool kimliği bir tanımlayıcıdır, erişim anahtarı değil.",
+        text: "Sayfadaki IAM erişim anahtarlarını reddettim. Genel `PutObject` kova politikasını da reddettim. API Gateway artı ön imzalı URL için ikinci Lambda, API zaten varken sağlam bir tasarımdır; bu projede o yüzeyi eklemedim. Ön yüzdeki identity pool kimliği bir tanımlayıcıdır, erişim anahtarı değil.",
       },
       { type: "heading", text: "Durum tablosu yerine belirleyici anahtarlar" },
       {
@@ -482,7 +482,7 @@ const sip: ProjectCopy = {
     testing: [
       {
         type: "paragraph",
-        text: "Görüntü dönüşümleri dağıtımdan önce yerelde Sharp ile kontrol edilir. 1600×900 görüntü 300×169 küçük resim ve 1200×675 optimize görüntü olur. 200×100 görüntü 200×100 kalır. 900×1600 görüntü 169×300 küçük resim olur; optimize kopya zaten 1200 px altındaysa 900 px genişlikte kalır. Geçersiz baytlar reddedilir.",
+        text: "Görüntü dönüşümlerini dağıtımdan önce yerelde Sharp ile kontrol ettim. 1600×900 görüntü 300×169 küçük resim ve 1200×675 optimize görüntü olur. 200×100 görüntü 200×100 kalır. 900×1600 görüntü 169×300 küçük resim olur; optimize kopya zaten 1200 px altındaysa 900 px genişlikte kalır. Geçersiz baytlar reddedilir.",
       },
       {
         type: "table",
@@ -514,14 +514,14 @@ const sip: ProjectCopy = {
       },
       {
         type: "paragraph",
-        text: "Siteyi açan ziyaretçi görüntü yükleyebilir ve bu hattın yazdığı türevleri okuyabilir. Başka ziyaretçinin orijinalini okuyamaz. Başka bir işlenmiş anahtarı tahmin etmek pratik değildir; anahtarı zaten bilen o işlenmiş görüntüyü okuyabilir. 10 MB kontrolü tarayıcıda çalışır; kullanılabilirlik sınırıdır, IAM sınırı değil.",
+        text: "Siteyi açan ziyaretçi görüntü yükleyebilir ve bu hattın yazdığı türevleri okuyabilir. Başka bir ziyaretçinin orijinalini okuyamaz. Başka bir işlenmiş anahtarı tahmin etmek pratik değildir; anahtarı zaten bilen o işlenmiş görüntüyü okuyabilir. 10 MB kontrolü tarayıcıda çalışır; kullanılabilirlik sınırıdır, IAM sınırı değil.",
       },
     ],
     lessons: [
       {
         type: "list",
         items: [
-          "Bulut tasarımı servis listesi değil, sınır kümesidir.",
+          "Bulut tasarımı bir servis listesi değil, bir sınır kümesidir.",
           "Tetikleyici Object Created ise yüklemenin başarısı ile işlemenin başlaması aynı gerçektir.",
           "Listeleme yasakken S3 eksik anahtar için 404 değil 403 döner. Sayfa ikisini de henüz hazır değil saymalıdır.",
           "Yükleme isteği `content-type` gönderiyorsa PutObject imzası o başlığı kapsamalıdır.",
@@ -533,7 +533,7 @@ const sip: ProjectCopy = {
       {
         type: "list",
         items: [
-          "Altyapı olarak kod. Kaynaklar bugün konsolda yaratılıyor.",
+          "Infrastructure as Code. Kaynakları bugün konsolda oluşturuyorum.",
           "Demo girişli kullanıcı isterse aynı identity pool’un önünde Cognito user pool, yine API Gateway olmadan.",
           "Paralel kodlamaya sert tavan olarak `process-image` üzerinde isteğe bağlı ayrılmış eşzamanlılık.",
           "Hesapta AWS Budget uyarısı.",
@@ -546,12 +546,12 @@ const sip: ProjectCopy = {
 const peopledesk: ProjectCopy = {
   title: "PeopleDesk: AWS üzerinde yüksek erişilebilir çalışan yönetimi",
   summary:
-    "Uygulama Yük Dengeleyicisi arkasında iki Erişilebilirlik Alanına yayılmış durumsuz bir Node.js uygulaması; EC2 Auto Scaling grubunda çalışır, Aurora MySQL kümesiyle desteklenir, örnek ve veritabanı failover’ı test edilmiştir.",
+    "Application Load Balancer arkasında, iki Erişilebilirlik Alanına yayılmış durumsuz bir Node.js uygulaması. EC2 Auto Scaling grubunda çalışır, Aurora MySQL ile desteklenir; örnek ve veritabanı failover’ını test ettim.",
   kind: "Vaka çalışması",
   diagram: {
     alt: "PeopleDesk AWS mimarisi: kullanıcılar eu-central-1a ve eu-central-1b’ye yayılan bir VPC içindeki Application Load Balancer’a ulaşır. Her bölgede NAT geçitli genel alt ağ, paylaşılan Auto Scaling grubundan EC2 ve Aurora MySQL örneği olan özel alt ağ vardır; iki veritabanı örneği arasında Multi-AZ kurtarma vardır.",
     caption:
-      "eu-central-1’de iki Erişilebilirlik Alanı; bölge başına bir NAT geçidi, uygulama ve veritabanı katmanları özel alt ağlarda.",
+      "eu-central-1’de iki Erişilebilirlik Alanı; bölge başına bir NAT geçidi. Uygulama ve veritabanı katmanları özel alt ağlarda.",
   },
   coverImage: {
     alt: "PeopleDesk AWS mimarisi: kullanıcılar eu-central-1a ve eu-central-1b’ye yayılan bir VPC içindeki Application Load Balancer’a ulaşır. Her bölgede NAT geçitli genel alt ağ, paylaşılan Auto Scaling grubundan EC2 ve Aurora MySQL örneği olan özel alt ağ vardır; iki veritabanı örneği arasında Multi-AZ kurtarma vardır.",
@@ -571,11 +571,11 @@ const peopledesk: ProjectCopy = {
     overview: [
       {
         type: "paragraph",
-        text: "PeopleDesk çalışan ve departman yönetimi için bir İK web uygulamasıdır: aranabilir dizin, oluşturma, düzenleme, silme, CSV dışa aktarma ve pano metrikleri. Sistem Durumu sayfası isteği hangi EC2 örneğinin ve Erişilebilirlik Alanının karşıladığını, canlı sağlık ve hazırlık kontrollerini gösterir.",
+        text: "PeopleDesk, çalışan ve departman yönetimi için bir İK web uygulaması: aranabilir dizin, oluşturma, düzenleme, silme, CSV dışa aktarma ve pano metrikleri. Sistem Durumu sayfası, isteği hangi EC2 örneğinin ve Erişilebilirlik Alanının karşıladığını, canlı sağlık ve hazırlık kontrollerini gösterir.",
       },
       {
         type: "paragraph",
-        text: "Uygulama bilinçli olarak sade: Node.js ve vanilla JavaScript, derleme adımı yok. Odak çevresindeki altyapı ve çok bölgeli bir kurulumun pratikte işlemesini sağlayan uygulama kararları.",
+        text: "Uygulamayı bilinçli olarak sade tuttum: Node.js ve vanilla JavaScript, derleme adımı yok. Asıl odak çevresindeki altyapı ve çok bölgeli bir kurulumun pratikte işlemesini sağlayan uygulama kararları.",
       },
     ],
     problem: [
@@ -584,7 +584,7 @@ const peopledesk: ProjectCopy = {
         columns: ["Hedef", "Nasıl karşılanır"],
         rows: [
           ["Yüksek erişilebilirlik", "ALB arkasında iki Erişilebilirlik Alanında uygulama örnekleri; Multi-AZ kümede Aurora yazıcı ve okuyucu"],
-          ["Hata toleransı", "Auto Scaling grubu düşen örnekleri değiştirir. Aurora okuyucuya geçer, uygulama küme yazıcı ucu üzerinden yeniden bağlanır"],
+          ["Hata toleransı", "Auto Scaling grubu düşen örnekleri değiştirir. Aurora okuyucuya geçer; uygulama küme yazıcı ucu üzerinden yeniden bağlanır"],
           ["Güvenlik", "Hesaplama ve veritabanı için özel alt ağlar, zincirlenmiş güvenlik grupları, IAM rollü Secrets Manager, SSH yok"],
           ["Ölçek", "Durumsuz uygulama katmanı; örnekler her an eklenip çıkarılabilir"],
           ["İşletilebilirlik", "Ayrı `/health` ve `/ready` uçları, yapılandırılmış JSON loglar, systemd servisi ve betiklenmiş kurulum"],
@@ -594,7 +594,7 @@ const peopledesk: ProjectCopy = {
     architecture: [
       {
         type: "paragraph",
-        text: "Kurulum eu-central-1 (Frankfurt) içinde. Genel alt ağlarda yalnızca ALB ve NAT geçitleri durur. EC2 örnekleri ve Aurora genel IP’siz özel alt ağlardadır.",
+        text: "Kurulum eu-central-1 (Frankfurt) içinde. Genel alt ağlarda yalnızca ALB ve NAT geçitleri durur. EC2 örnekleri ve Aurora, genel IP’siz özel alt ağlardadır.",
       },
       { type: "heading", text: "Trafik akışı" },
       {
@@ -621,11 +621,11 @@ const peopledesk: ProjectCopy = {
     implementation: [
       {
         type: "paragraph",
-        text: "Örnek başına tek Node.js süreci hem statik ön yüzü hem REST API’yi 3000 portunda sunar. Sunucu tarafı oturum durumu yoktur; herhangi bir örnek herhangi bir isteği karşılayabilir, ALB yapışkan oturum olmadan dengeleyebilir. Ön yüz yalnızca göreli URL kullanır; yapılandırma olmadan herhangi bir ALB DNS adının arkasında çalışır.",
+        text: "Örnek başına tek Node.js süreci hem statik ön yüzü hem REST API’yi 3000 portunda sunar. Sunucu tarafında oturum durumu yok; herhangi bir örnek herhangi bir isteği karşılayabilir, ALB yapışkan oturum olmadan dengeleyebilir. Ön yüz yalnızca göreli URL kullanır; yapılandırma olmadan herhangi bir ALB DNS adının arkasında çalışır.",
       },
       {
         type: "paragraph",
-        text: "Açılışta arka uç veritabanı kimliğini Secrets Manager’dan AWS SDK v3 ile okur; geçici kimlik EC2 örnek profilinden gelir. Örnekteki yapılandırma dosyasında yalnızca secret adı ve bölge durur.",
+        text: "Açılışta arka uç, veritabanı kimliğini Secrets Manager’dan AWS SDK v3 ile okur; geçici kimlik EC2 örnek profilinden gelir. Örnekteki yapılandırma dosyasında yalnızca secret adı ve bölge durur.",
       },
       {
         type: "code",
@@ -646,17 +646,17 @@ const peopledesk: ProjectCopy = {
       { type: "heading", text: "Erişilebilirlik Alanı başına bir NAT geçidi ve yönlendirme tablosu" },
       {
         type: "paragraph",
-        text: "Bir yönlendirme tablosunun yalnızca bir `0.0.0.0/0` hedefi olabilir. Tek paylaşılan özel tabloda her iki bölge bir NAT geçidine bağlı kalır; o bölgeyi kaybetmek sağlıklı olanın giden erişimini de keser.",
+        text: "Bir yönlendirme tablosunun yalnızca bir `0.0.0.0/0` hedefi olabilir. Tek paylaşılan özel tabloda her iki bölge bir NAT geçidine bağlı kalır; o bölgeyi kaybetmek, sağlıklı olanın giden erişimini de keser.",
       },
       { type: "heading", text: "Veritabanına bağlı olmayan sağlık kontrolleri" },
       {
         type: "paragraph",
-        text: "ALB sağlık kontrolü Aurora’ya hiç dokunmayan `/health` çağırır. Dokunsaydı kısa bir veritabanı failover’ı her örneğin sağlık kontrolünü birden düşürür, ALB’de sağlıklı hedef bırakmazdı. Veritabanı erişimi ayrı olarak `/ready` ile bildirilir.",
+        text: "ALB sağlık kontrolü, Aurora’ya hiç dokunmayan `/health` çağırır. Dokunsaydı kısa bir veritabanı failover’ı her örneğin sağlık kontrolünü birden düşürür, ALB’de sağlıklı hedef bırakmazdı. Veritabanı erişimi ayrı olarak `/ready` ile bildirilir.",
       },
       { type: "heading", text: "Örnek uçları değil, küme yazıcı ucu" },
       {
         type: "paragraph",
-        text: "Örnek uçları role değil fiziksel örneğe bağlıdır. Failover sonrası eski yazıcı okuyucu olur; uygulama Aurora’nın yeni yazıcıya çevirdiği küme ucuna bağlanır.",
+        text: "Örnek uçları role değil fiziksel örneğe bağlıdır. Failover sonrası eski yazıcı okuyucu olur; uygulama, Aurora’nın yeni yazıcıya çevirdiği küme ucuna bağlanır.",
       },
       { type: "heading", text: "Failover sırasında güvenli yeniden deneme" },
       {
@@ -667,7 +667,7 @@ const peopledesk: ProjectCopy = {
     testing: [
       {
         type: "paragraph",
-        text: "Hata senaryoları kurulu ortamda elle denendi. Depo, ekran görüntüsünde görüleni yalnızca beklenenden ayırır.",
+        text: "Hata senaryolarını kurulu ortamda elle denedim. Depo, ekran görüntüsünde görüleni yalnızca beklenenden ayırır.",
       },
       {
         type: "table",
@@ -680,7 +680,7 @@ const peopledesk: ProjectCopy = {
       },
       {
         type: "paragraph",
-        text: "Ölçülmedi: yedekleme süresi ve geçiş sırasında tekil isteklerin düşüp düşmediği. Yazı bu yüzden sıfır kesinti iddia etmez. Henüz otomatik test paketi yok.",
+        text: "Ölçmedim: yedekleme süresi ve geçiş sırasında tekil isteklerin düşüp düşmediği. Bu yüzden sıfır kesinti iddia etmiyorum. Henüz otomatik test paketi yok.",
       },
       {
         type: "code",
@@ -704,7 +704,7 @@ done | sort | uniq -c`,
       },
       {
         type: "paragraph",
-        text: "Laboratuvar ortamının bilinen boşlukları: ALB yalnızca HTTP sunar, uygulamada kullanıcı kimliği yok, veritabanı parolası henüz döndürülmüyor.",
+        text: "Bu ortamın bilinen boşlukları: ALB yalnızca HTTP sunar, uygulamada kullanıcı kimliği yok, veritabanı parolası henüz döndürülmüyor.",
       },
     ],
     lessons: [
@@ -712,7 +712,7 @@ done | sort | uniq -c`,
         type: "list",
         items: [
           "Multi-AZ her katmanı, ağı da kapsar. İki örnek, her iki özel alt ağ tek NAT geçidinden çıkıyorsa yüksek erişilebilirlik vermez.",
-          "Sağlık kontrolleri yük dengeleyicinin düzeltebileceği şeye uymalı.",
+          "Sağlık kontrolleri, yük dengeleyicinin düzeltebileceği şeye uymalı.",
           "Aurora’da rol kimlik değildir. Runbook’lar bir örneğin rolünü adından varsaymamalı.",
           "Failover uygulama işidir de: ölü bağlantıları at, DNS’i yeniden çöz, yalnızca güvenli olanı dene.",
           "User data yalnızca ilk açılışta çalışır. Giden yol eksikken önyükleme düştüyse düzeltme ağı onarmak ve Auto Scaling’in taze örnek açmasına bırakmaktır.",
@@ -724,7 +724,7 @@ done | sort | uniq -c`,
       {
         type: "list",
         items: [
-          "Tüm ortam için Terraform ile altyapı olarak kod.",
+          "Tüm ortam için Terraform ile Infrastructure as Code.",
           "ACM sertifikalı HTTPS, HTTP’den HTTPS’e yönlendirme ve AWS WAF.",
           "CloudWatch logları, alarmlar ve pano.",
           "Okuyucu ucuna okuma/yazma ayırımı ve RDS Proxy.",
@@ -737,10 +737,10 @@ done | sort | uniq -c`,
 };
 
 const terraform: ProjectCopy = {
-  title: "Terraform öğrenme kaydı",
+  title: "Terraform çalışma defteri",
   summary:
-    "AWS’e karşı küçük Terraform yapılandırmalarından oluşan çalışan bir defter: ilk kaynaktan modüllere, dinamik bloklara, ortama özel değişkenlere ve uzak S3 backend’e.",
-  kind: "Öğrenme kaydı",
+    "AWS üzerinde küçük Terraform yapılandırmalarından oluşan bir çalışma defteri: ilk kaynaktan modüllere, dinamik bloklara, ortama özel değişkenlere ve uzak S3 backend’e.",
+  kind: "Çalışma defteri",
   stack: [
     { name: "Terraform", purpose: "Altyapı tanımları, planlar ve apply" },
     { name: "AWS sağlayıcısı", purpose: "eu-central-1 kaynakları: VPC, EC2, Elastic IP, güvenlik grupları, IAM ve RDS" },
@@ -750,7 +750,7 @@ const terraform: ProjectCopy = {
     overview: [
       {
         type: "paragraph",
-        text: "Depodaki her klasör bir Terraform kavramını kendi başına planlanıp uygulanıp yok edilebilecek en küçük yapılandırmayla ayırır. Öğrenme referansıdır, üretim modül kütüphanesi değil.",
+        text: "Depodaki her klasör bir Terraform kavramını, kendi başına planlanıp uygulanıp yok edilebilecek en küçük yapılandırmayla ayırır. Öğrenme referansıdır; üretim modül kütüphanesi değil.",
       },
     ],
     implementation: [
