@@ -484,12 +484,12 @@
 
   .snake-head-ltr {
     transform: translateX(-120%);
-    animation: snake-ltr 750ms var(--ease-luxe) forwards;
+    animation: snake-ltr 250ms var(--ease-luxe) forwards;
   }
 
   .snake-head-rtl {
     transform: translateX(280%);
-    animation: snake-rtl 750ms var(--ease-luxe) forwards;
+    animation: snake-rtl 250ms var(--ease-luxe) forwards;
   }
 
   .portrait-frame {

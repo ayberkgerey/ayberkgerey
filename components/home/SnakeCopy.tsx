@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
-const LINE_MS = 750;
+const LINE_MS = 250;
 const PAUSE_MS = 3200;
 
 function subscribeMotion(onStoreChange: () => void) {
