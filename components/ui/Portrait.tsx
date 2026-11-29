@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getProfile } from "@/lib/content";
-import { ui, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
 function CornerMarks() {
   const mark = "absolute size-5 border-gold/70";
@@ -14,9 +14,9 @@ function CornerMarks() {
   );
 }
 
-export function Portrait({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const copy = ui[locale];
+export function Portrait() {
+  const profile = getProfile();
+  const copy = ui;
   const { src, alt } = profile.portrait;
 
   return (

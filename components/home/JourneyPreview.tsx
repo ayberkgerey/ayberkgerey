@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { getProfile } from "@/lib/content";
-import { localizeHref, ui, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
 function ArchitectureLines() {
   return (
@@ -32,9 +32,9 @@ function ArchitectureLines() {
   );
 }
 
-export function JourneyPreview({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const copy = ui[locale];
+export function JourneyPreview() {
+  const profile = getProfile();
+  const copy = ui;
 
   return (
     <section aria-labelledby="journey-title" className="relative isolate overflow-hidden border-y border-hairline bg-charcoal">
@@ -76,7 +76,7 @@ export function JourneyPreview({ locale }: { locale: Locale }) {
         </ol>
 
         <div className="mt-16">
-          <ButtonLink href={localizeHref("/about", locale)} variant="text">
+          <ButtonLink href="/about" variant="text">
             {copy.readFullStory} <ButtonArrow />
           </ButtonLink>
         </div>

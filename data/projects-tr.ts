@@ -1,3 +1,6 @@
+/**
+ * Turkish project copy, kept for a later locale switch. The live site is English-only.
+ */
 import type { Project, TechStackItem } from "@/types/content";
 
 export type ProjectCopy = {

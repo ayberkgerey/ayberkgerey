@@ -3,14 +3,12 @@ import { Container } from "@/components/layout/Container";
 import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Monogram } from "@/components/ui/Monogram";
 import { getProfile } from "@/lib/content";
-import { localizeHref, navItems, ui, type Locale } from "@/lib/i18n";
+import { navItems, ui } from "@/lib/i18n";
 
 const linkClass = "link-underline inline-flex items-center gap-3 pb-0.5 text-sm text-silver hover:text-ivory";
 
-export function SiteFooter({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const copy = ui[locale];
-  const items = navItems[locale];
+export function SiteFooter() {
+  const profile = getProfile();
 
   return (
     <footer className="relative mt-32 bg-charcoal">
@@ -25,12 +23,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <p className="mt-5 max-w-sm text-sm leading-6 text-silver">{profile.role}</p>
           </div>
 
-          <nav aria-label={copy.footerAria}>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{copy.index}</p>
+          <nav aria-label={ui.footerAria}>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{ui.index}</p>
             <ul className="mt-5 space-y-3">
-              {items.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
-                  <Link href={localizeHref(item.href, locale)} className={linkClass}>
+                  <Link href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
@@ -39,13 +37,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </nav>
 
           <div>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{copy.contact}</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{ui.contact}</p>
             <ul className="mt-5 space-y-3">
               <li>
                 <a href={profile.phone.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <WhatsAppIcon /> {profile.phone.display}
                   <span className="sr-only">
-                    {copy.whatsapp} {copy.opensInNewTab}
+                    {ui.whatsapp} {ui.opensInNewTab}
                   </span>
                 </a>
               </li>
@@ -57,13 +55,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <li>
                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <LinkedInIcon /> LinkedIn
-                  <span className="sr-only">{copy.opensInNewTab}</span>
+                  <span className="sr-only">{ui.opensInNewTab}</span>
                 </a>
               </li>
               <li>
                 <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <GitHubIcon /> GitHub
-                  <span className="sr-only">{copy.opensInNewTab}</span>
+                  <span className="sr-only">{ui.opensInNewTab}</span>
                 </a>
               </li>
             </ul>

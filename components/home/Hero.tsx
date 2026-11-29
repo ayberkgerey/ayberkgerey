@@ -3,7 +3,7 @@ import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { Portrait } from "@/components/ui/Portrait";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { getProfile } from "@/lib/content";
-import { localizeHref, ui, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
 function Headline({ headline, highlight }: { headline: string; highlight: string }) {
   const index = headline.indexOf(highlight);
@@ -18,9 +18,9 @@ function Headline({ headline, highlight }: { headline: string; highlight: string
   );
 }
 
-export function Hero({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const copy = ui[locale];
+export function Hero() {
+  const profile = getProfile();
+  const copy = ui;
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
@@ -44,17 +44,17 @@ export function Hero({ locale }: { locale: Locale }) {
             {profile.intro}
           </p>
           <div className="mt-12 flex animate-rise flex-wrap items-center gap-4 [animation-delay:360ms]">
-            <ButtonLink href={localizeHref("/projects", locale)}>
+            <ButtonLink href="/projects">
               {copy.exploreProjects} <ButtonArrow />
             </ButtonLink>
-            <ButtonLink href={localizeHref("/about", locale)} variant="secondary">
+            <ButtonLink href="/about" variant="secondary">
               {copy.myJourney}
             </ButtonLink>
           </div>
         </div>
 
         <div className="animate-rise [animation-delay:200ms]">
-          <Portrait locale={locale} />
+          <Portrait />
         </div>
       </Container>
     </section>

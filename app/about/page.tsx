@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { DotList, TagList } from "@/components/ui/Tag";
 import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { getAbout, getCertifications, getExperience, getProfile, getSkills } from "@/lib/content";
-import { isLocale, ui } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
-  const { locale: raw } = await params;
-  if (!isLocale(raw)) return { title: "About" };
-  const copy = ui[raw];
-  return { title: copy.aboutEyebrow, description: copy.aboutDescription };
-}
+export const metadata: Metadata = {
+  title: ui.aboutEyebrow,
+  description: ui.aboutDescription,
+};
 
 function AboutSection({
   id,
@@ -57,16 +54,13 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 const contactLinkClass =
   "group flex items-center gap-4 border border-line bg-card px-5 py-4 text-sm text-ivory transition-colors duration-500 hover:border-gold";
 
-export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
-  const { locale: raw } = await params;
-  if (!isLocale(raw)) notFound();
-  const locale = raw;
-  const copy = ui[locale];
-  const profile = getProfile(locale);
-  const about = getAbout(locale);
-  const experience = getExperience(locale);
-  const skills = getSkills(locale);
-  const certifications = getCertifications(locale);
+export default function AboutPage() {
+  const copy = ui;
+  const profile = getProfile();
+  const about = getAbout();
+  const experience = getExperience();
+  const skills = getSkills();
+  const certifications = getCertifications();
   const [lead, ...restOfIntro] = about.introduction;
 
   return (

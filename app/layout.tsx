@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import { ViewTransition } from "react";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { profile } from "@/data/profile";
+import { ui } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.name} · Software to Cloud Architecture`,
+    default: `${profile.name} · ${ui.metadataTitle}`,
     template: `%s · ${profile.name}`,
   },
   description: profile.intro,
@@ -41,7 +45,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${cormorant.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col font-sans">{children}</body>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-obsidian"
+        >
+          {ui.skipToContent}
+        </a>
+        <SiteHeader />
+        <ViewTransition default="page">
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+        </ViewTransition>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

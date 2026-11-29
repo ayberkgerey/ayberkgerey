@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { NavItem } from "@/types/content";
 
 function isActive(pathname: string, href: string) {
-  if (href === "/" || href === "/tr") {
+  if (href === "/") {
     return pathname === href;
   }
   return pathname === href || pathname.startsWith(`${href}/`);

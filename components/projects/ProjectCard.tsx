@@ -3,14 +3,13 @@ import Link from "next/link";
 import type { ContentBlock, Project } from "@/types/content";
 import { TagList } from "@/components/ui/Tag";
 import { GitHubIcon } from "@/components/ui/Icons";
-import { localizeHref, ui, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
 type ProjectCardProps = {
   project: Project;
   index: number;
   variant?: "feature" | "grid";
   headingLevel?: "h2" | "h3";
-  locale: Locale;
 };
 
 function firstCodeBlock(project: Project) {
@@ -74,10 +73,9 @@ export function ProjectCard({
   index,
   variant = "grid",
   headingLevel: Heading = "h3",
-  locale,
 }: ProjectCardProps) {
-  const copy = ui[locale];
-  const href = localizeHref(`/projects/${project.slug}`, locale);
+  const copy = ui;
+  const href = `/projects/${project.slug}`;
   const number = String(index + 1).padStart(2, "0");
   const isFeature = variant === "feature";
 

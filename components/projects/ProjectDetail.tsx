@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TagList } from "@/components/ui/Tag";
 import { ExternalIcon, GitHubIcon } from "@/components/ui/Icons";
-import { localizeHref, ui, type Locale, type UiCopy } from "@/lib/i18n";
+import { ui, type UiCopy } from "@/lib/i18n";
 
 type Section = { id: string; title: string; content: ReactNode; wide?: boolean };
 
@@ -172,8 +172,8 @@ function MetaItem({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function ProjectDetail({ project, locale }: { project: Project; locale: Locale }) {
-  const copy = ui[locale];
+export function ProjectDetail({ project }: { project: Project }) {
+  const copy = ui;
   const sections = buildSections(project, copy);
   const docSections = sections.filter((section) => section.id !== "repository" && section.id !== "video");
 
@@ -190,7 +190,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           <nav aria-label={copy.breadcrumb} className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-silver">
             <ol className="flex items-center gap-3">
               <li>
-                <Link href={localizeHref("/projects", locale)} className="link-underline pb-0.5 hover:text-gold">
+                <Link href="/projects" className="link-underline pb-0.5 hover:text-gold">
                   {copy.projects}
                 </Link>
               </li>
@@ -281,7 +281,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           ))}
 
           <div className="border-t border-hairline pt-10">
-            <ButtonLink href={localizeHref("/projects", locale)} variant="text">
+            <ButtonLink href="/projects" variant="text">
               ← {copy.backToProjects}
             </ButtonLink>
           </div>

@@ -1,3 +1,6 @@
+/**
+ * Turkish profile and about copy, kept for a later locale switch. The live site is English-only.
+ */
 import { about, certifications, experience, profile, skills } from "@/data/profile";
 import type { Certification, ExperienceItem, SkillGroup } from "@/types/content";
 

@@ -1,11 +1,11 @@
 import { Container } from "@/components/layout/Container";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { getProfile } from "@/lib/content";
-import { ui, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/i18n";
 
-export function CurrentFocus({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const copy = ui[locale];
+export function CurrentFocus() {
+  const profile = getProfile();
+  const copy = ui;
 
   return (
     <section aria-labelledby="focus-title" className="relative border-y border-hairline bg-charcoal">

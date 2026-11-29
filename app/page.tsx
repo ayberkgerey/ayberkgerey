@@ -6,20 +6,15 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getFeaturedProjects } from "@/lib/content";
-import { isLocale, localizeHref, ui } from "@/lib/i18n";
-import { notFound } from "next/navigation";
+import { ui } from "@/lib/i18n";
 
-export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const { locale: raw } = await params;
-  if (!isLocale(raw)) notFound();
-  const locale = raw;
-  const featured = getFeaturedProjects(locale);
-  const copy = ui[locale];
+export default function HomePage() {
+  const featured = getFeaturedProjects();
 
   return (
     <>
-      <Hero locale={locale} />
-      <CurrentFocus locale={locale} />
+      <Hero />
+      <CurrentFocus />
 
       {featured.length > 0 ? (
         <section aria-labelledby="projects-title" className="relative py-28 sm:py-36">
@@ -27,23 +22,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Container>
             <SectionHeading
               id="projects-title"
-              eyebrow={copy.featuredProjects}
+              eyebrow={ui.featuredProjects}
               title={
                 <>
-                  {copy.selectedWork} <em className="font-normal italic text-gold">{copy.selectedWorkRest}</em>
+                  {ui.selectedWork} <em className="font-normal italic text-gold">{ui.selectedWorkRest}</em>
                 </>
               }
-              description={copy.featuredDescription}
+              description={ui.featuredDescription}
               action={
-                <ButtonLink href={localizeHref("/projects", locale)} variant="text">
-                  {copy.allProjects} <ButtonArrow />
+                <ButtonLink href="/projects" variant="text">
+                  {ui.allProjects} <ButtonArrow />
                 </ButtonLink>
               }
             />
             <ul className="space-y-8">
               {featured.map((project, index) => (
                 <li key={project.slug} className="reveal">
-                  <ProjectCard project={project} index={index} variant="feature" locale={locale} />
+                  <ProjectCard project={project} index={index} variant="feature" />
                 </li>
               ))}
             </ul>
@@ -51,7 +46,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       ) : null}
 
-      <JourneyPreview locale={locale} />
+      <JourneyPreview />
     </>
   );
 }
