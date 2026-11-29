@@ -11,6 +11,17 @@ import ecommerceOrderDlqMonitoring from "@/public/images/projects/ecommerce-orde
 import peopledeskArchitecture from "@/public/images/projects/peopledesk-architecture.png";
 import sipBuckets from "@/public/images/projects/sip-buckets.png";
 import sipResults from "@/public/images/projects/sip-results.png";
+import taskItUpWebsite from "@/public/images/projects/task-it-up-website.png";
+import taskItUpAppArchitecture from "@/public/images/projects/task-it-up-app-architecture.png";
+import taskItUpCicdArchitecture from "@/public/images/projects/task-it-up-cicd-architecture.png";
+import taskItUpTerraformPlan from "@/public/images/projects/task-it-up-terraform-plan.png";
+import taskItUpVpc from "@/public/images/projects/task-it-up-vpc.png";
+import taskItUpEc2Sg from "@/public/images/projects/task-it-up-ec2-sg.png";
+import taskItUpPorts from "@/public/images/projects/task-it-up-ports.png";
+import taskItUpSsmDocker from "@/public/images/projects/task-it-up-ssm-docker.png";
+import taskItUpGithubActions from "@/public/images/projects/task-it-up-github-actions.png";
+import taskItUpHealth from "@/public/images/projects/task-it-up-health.png";
+import taskItUpRuntime from "@/public/images/projects/task-it-up-runtime.png";
 
 const ecommerceDiagram = {
   src: ecommerceOrderDiagram,
@@ -79,7 +90,280 @@ const sipResultsImage = {
   caption: "Both renditions returned to the page. Output keys are derived from the upload name, so the client never lists the bucket.",
 };
 
+const taskItUpCover = {
+  src: taskItUpWebsite,
+  alt: "Task It Up running on EC2: a task list with live counts, an AWS runtime panel, and the health endpoint reporting API and database as ok.",
+  caption: "The application on the public EC2 instance. Nginx serves the UI on port 80 and proxies /api/ and /health to Express.",
+};
+
+const taskItUpDiagram = {
+  src: taskItUpCicdArchitecture,
+  alt: "AWS and CI/CD architecture: a developer push to main runs GitHub Actions, which tests, publishes images to GHCR, assumes an AWS role through OIDC, and deploys to a t2.nano EC2 instance through Systems Manager. Browsers reach the instance on HTTP port 80.",
+  caption: "Terraform creates the network and instance from a laptop. The pipeline never changes infrastructure; it only updates containers through SSM.",
+};
+
+const taskItUpScreenshots = [
+  {
+    src: taskItUpAppArchitecture,
+    alt: "Application architecture: Nginx on port 80 proxies /api and /health to Express on port 3000, which talks to PostgreSQL on a private Docker network. The database port is not published.",
+    caption: "Three containers on one host. The browser never talks to the API port. PostgreSQL is reachable only as hostname db on the taskitup network.",
+  },
+  {
+    src: taskItUpTerraformPlan,
+    alt: "First terraform plan in eu-central-1 adding a t2.nano and the outputs later used by the pipeline.",
+    caption: "The first plan only adds resources. State stays local and is not committed.",
+  },
+  {
+    src: taskItUpVpc,
+    alt: "VPC resource map in eu-central-1a: one public subnet, its route table, and an internet gateway.",
+    caption: "One public subnet. There is no NAT gateway and no second Availability Zone.",
+  },
+  {
+    src: taskItUpEc2Sg,
+    alt: "EC2 security tab: inbound TCP 80 only, instance profile task-it-up-ec2-role, IMDSv2 required. Account identifiers are redacted.",
+    caption: "Inbound HTTP only. SSH is off unless enable_ssh is set. The instance role is AmazonSSMManagedInstanceCore.",
+  },
+  {
+    src: taskItUpPorts,
+    alt: "External port checks: port 80 accepts connections, ports 22 and 5432 time out.",
+    caption: "Verified from outside AWS with nc. PostgreSQL and SSH are not reachable on the public IP.",
+  },
+  {
+    src: taskItUpSsmDocker,
+    alt: "Session Manager session showing docker ps: three healthy containers from GHCR images tagged by commit SHA, PostgreSQL unpublished, pgdata volume, memory use on a 512 MB instance.",
+    caption: "Captured through Session Manager, without SSH. Images are pulled by commit SHA. The pgdata volume survives deploys.",
+  },
+  {
+    src: taskItUpGithubActions,
+    alt: "GitHub Actions run on main with test, images, and deploy jobs all passing. The deploy job authenticates through OIDC.",
+    caption: "A main push: tests against PostgreSQL, images published to GHCR, deploy through Systems Manager.",
+  },
+  {
+    src: taskItUpHealth,
+    alt: "Health endpoint JSON: status ok, API and database checks ok, plus instance metadata.",
+    caption: "GET /health runs SELECT 1. The deploy job waits for this response before it passes.",
+  },
+  {
+    src: taskItUpRuntime,
+    alt: "Task It Up AWS runtime panel showing which instance served the page.",
+    caption: "The UI reads instance metadata from the health payload so the page shows which host served it.",
+  },
+];
+
 export const projects: Project[] = [
+  {
+    slug: "aws-3tier-taskapp",
+    title: "Task It Up: three-tier app on AWS",
+    summary:
+      "A task manager as three Docker containers on one EC2 instance in eu-central-1. Terraform defines the network and IAM; every push to main is tested, published to GHCR, and rolled out through Systems Manager with GitHub OIDC — no SSH keys or long-lived AWS access keys.",
+    kind: "Case study",
+    featured: true,
+    tags: ["AWS", "Terraform", "Docker", "GitHub Actions", "OIDC", "SSM", "EC2", "PostgreSQL"],
+    coverImage: taskItUpCover,
+    diagram: taskItUpDiagram,
+    screenshots: taskItUpScreenshots,
+    repositoryUrl: "https://github.com/ayberkgerey/aws-3tier-taskapp",
+    stack: [
+      { name: "Amazon VPC", purpose: "One public subnet in eu-central-1a, internet gateway, no NAT gateway" },
+      { name: "EC2 t2.nano", purpose: "Amazon Linux 2023 host for Docker Compose; AMI from SSM Parameter Store" },
+      { name: "Security group", purpose: "Inbound TCP 80 only; PostgreSQL and SSH stay closed" },
+      { name: "IAM + GitHub OIDC", purpose: "Deploy role trusts this repository's main branch; credentials last for one job" },
+      { name: "Systems Manager", purpose: "Shell access and AWS-RunShellScript deploys without SSH" },
+      { name: "Docker Compose", purpose: "Nginx, Express, and PostgreSQL on a private network with a named volume" },
+      { name: "GitHub Container Registry", purpose: "Frontend and backend images tagged with the commit SHA" },
+      { name: "GitHub Actions", purpose: "Test against PostgreSQL, build images, deploy on main" },
+      { name: "Terraform", purpose: "16 resources: network, instance, IAM, OIDC. State stays local and off git" },
+    ],
+    sections: {
+      overview: [
+        {
+          type: "paragraph",
+          text: "Task It Up is a small task manager: create, list, complete, and delete tasks with live counts. The application is deliberately small. The work is the infrastructure, the delivery pipeline, and the security decisions around them.",
+        },
+        {
+          type: "paragraph",
+          text: "Three containers run on one EC2 instance in `eu-central-1`. Terraform defines the network, compute, and IAM. Every push to `main` is tested, packaged into Docker images, published to GitHub Container Registry, and rolled out through AWS Systems Manager. There are no SSH keys or long-lived AWS access keys.",
+        },
+      ],
+      problem: [
+        {
+          type: "paragraph",
+          text: "Writing an API is not the same as answering what happens after the code works on a laptop: how it reaches a server without copying files by hand, how the network is defined and recreated, how CI talks to AWS without an access key, how to administer a host without opening SSH, and how to keep the database private across deployments.",
+        },
+        {
+          type: "table",
+          columns: ["Question", "What this project does"],
+          rows: [
+            ["How does code reach a server?", "GitHub Actions publishes images tagged with the commit SHA and SSM runs Compose on the instance"],
+            ["How is the network defined?", "Terraform owns the VPC, subnet, routing, security group, and instance"],
+            ["How does CI authenticate to AWS?", "GitHub OIDC assumes a deploy role scoped to `ayberkgerey/aws-3tier-taskapp` on `main`"],
+            ["How is the server administered?", "Session Manager. Port 22 is closed unless `enable_ssh` is set"],
+            ["How does data survive deploys?", "Named volume `pgdata`. The deploy script never runs `docker compose down -v`"],
+          ],
+        },
+      ],
+      architecture: [
+        {
+          type: "paragraph",
+          text: "Nginx serves the static frontend on port 80 and proxies `/api/` and `/health` to Express. The browser never talks to the API port. Express reads database settings from environment variables. PostgreSQL stores tasks in `pgdata`. Its port is not published; the backend reaches it as hostname `db` on the `taskitup` Docker network.",
+        },
+        { type: "heading", text: "AWS and delivery" },
+        {
+          type: "paragraph",
+          text: "Terraform runs from a laptop. The pipeline never creates or changes infrastructure; it only updates containers on the instance Terraform created.",
+        },
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "A push to `main` starts GitHub Actions.",
+            "The `test` job runs the backend suite against a PostgreSQL service container.",
+            "The `images` job builds frontend and backend images and publishes them to GHCR as `ghcr.io/ayberkgerey/task-it-up-<tier>:<commit-sha>`.",
+            "The `deploy` job assumes the GitHub deploy role through OIDC.",
+            "SSM `AWS-RunShellScript` writes the compose file and deploy script to `/opt/task-it-up` and runs them.",
+            "The script pulls those SHAs, starts Compose, and polls `http://127.0.0.1/health` up to six times.",
+          ],
+        },
+        { type: "heading", text: "Cost and availability" },
+        {
+          type: "paragraph",
+          text: "The host is a `t2.nano` with no NAT gateway, load balancer, Elastic IP, or RDS. One instance in one Availability Zone, with no automatic failover. That is an explicit tradeoff, listed under future work.",
+        },
+      ],
+      implementation: [
+        {
+          type: "paragraph",
+          text: "Local Compose builds images. `deploy/docker-compose.yml` on EC2 pulls prebuilt GHCR images. Startup is ordered by health, not by container start: `db` must be healthy before `backend`, and `backend` before `frontend`. Nginx resolves `backend` at request time through Docker DNS, so recreating the backend does not leave Nginx on a stale address.",
+        },
+        {
+          type: "paragraph",
+          text: "`GET /health` runs `SELECT 1`. It returns `200` when the API and database are both reachable and `503` otherwise. The JSON includes instance metadata so the UI can show which host served the page.",
+        },
+        {
+          type: "code",
+          language: "javascript",
+          caption: "backend/src/app.js: health check used by the deploy job",
+          code: `app.get("/health", async (_req, res) => {
+  const instance = instanceFromEnv(runtimeEnv);
+
+  try {
+    await pool.query("SELECT 1");
+    res.json({
+      status: "ok",
+      checks: { api: "ok", database: "ok" },
+      instance,
+    });
+  } catch {
+    res.status(503).json({
+      status: "error",
+      checks: { api: "ok", database: "error" },
+      instance,
+    });
+  }
+});`,
+        },
+        {
+          type: "table",
+          columns: ["Terraform file", "What it defines"],
+          rows: [
+            ["versions.tf, providers.tf", "Terraform and AWS provider 6.x, region from a variable, default tags"],
+            ["main.tf", "VPC, public subnet, internet gateway, security group, EC2 role, instance"],
+            ["github_oidc.tf", "GitHub OIDC provider and a deploy role limited to this repository's `main` branch"],
+            ["user_data.sh", "First boot: 1 GB swap, Docker, Compose plugin"],
+            ["outputs.tf", "Public IP, instance ID, network IDs, deploy role ARN"],
+          ],
+        },
+      ],
+      decisions: [
+        { type: "heading", text: "One public subnet, no NAT gateway" },
+        {
+          type: "paragraph",
+          text: "A single instance with a public IP is enough here. A NAT gateway would cost more than the instance.",
+        },
+        { type: "heading", text: "GitHub OIDC instead of an AWS access key" },
+        {
+          type: "paragraph",
+          text: "The deploy role trusts only `ayberkgerey/aws-3tier-taskapp` on `refs/heads/main`, including both the name-only subject and the ID form GitHub can send for newer repositories. Forks, pull requests, and other branches cannot assume it. The role can only run `AWS-RunShellScript` on this instance.",
+        },
+        { type: "heading", text: "No SSH on the security group" },
+        {
+          type: "paragraph",
+          text: "Administration goes through Session Manager, which IAM controls and AWS logs. Port 22 is not opened unless `enable_ssh` is true.",
+        },
+        { type: "heading", text: "Database password stays on the instance" },
+        {
+          type: "paragraph",
+          text: "The deploy script refuses to run if `/opt/task-it-up/.env` is missing. The file is created once through Session Manager with mode `600`. The password is not in git, Terraform state, GitHub, or pipeline logs.",
+        },
+        { type: "heading", text: "Images are immutable per commit" },
+        {
+          type: "paragraph",
+          text: "Rolling back means deploying an earlier SHA. `docker compose up -d` never tears down the `pgdata` volume.",
+        },
+      ],
+      testing: [
+        {
+          type: "paragraph",
+          text: "Every push and pull request runs `npm test` in `backend` against a real PostgreSQL service container. Without a reachable database the API tests are skipped and validation tests still run.",
+        },
+        {
+          type: "table",
+          columns: ["Check", "Evidence"],
+          rows: [
+            ["Inbound HTTP only", "`nc` from outside AWS: port 80 accepts, 22 and 5432 time out"],
+            ["Containers on the instance", "Session Manager `docker ps`: three healthy containers, GHCR SHAs, unpublished PostgreSQL"],
+            ["Pipeline", "A `main` run with `test`, `images`, and `deploy` all passing"],
+            ["Deploy finished", "Job waits until `/health` reports API and database ok"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "There is no automated load or failover test. Availability is one instance in one zone, and the write-up does not claim otherwise.",
+        },
+      ],
+      security: [
+        {
+          type: "list",
+          items: [
+            "Security group allows inbound TCP 80 only. PostgreSQL and the API are unreachable from the internet.",
+            "PostgreSQL port is never published; only containers on `taskitup` can reach it.",
+            "GitHub authenticates with OIDC. No AWS access key exists in GitHub. Credentials last for one job.",
+            "Deploy role trusts only this repository on `main` and can only send `AWS-RunShellScript` to this instance.",
+            "Instance role is `AmazonSSMManagedInstanceCore` only.",
+            "Encrypted `gp3` root volume. IMDSv2 required.",
+            "Backend container runs as the non-root `node` user.",
+          ],
+        },
+      ],
+      lessons: [
+        {
+          type: "list",
+          items: [
+            "A `t2.nano` killed `dnf install` during first boot (`Killed` in cloud-init). A 1 GB swap file before the install fixed it. Size setup steps for the instance, not only the application.",
+            "GitHub Actions `vars.*` are not secrets. A role ARN and instance ID stored as secrets were empty in the deploy job.",
+            "The first deploy stopped because `.env` was missing on purpose. Decide where each secret lives before building the pipeline.",
+            "OIDC subject claims can include numeric owner and repository IDs. The trust policy accepts both forms, still limited to `main`.",
+            "`user_data_replace_on_change` replaces the instance if the boot script changes. Read `terraform plan` for `must be replaced` before applying.",
+            "A subnet is public because its route table sends `0.0.0.0/0` to an internet gateway, not because of its name.",
+          ],
+        },
+      ],
+      future: [
+        {
+          type: "list",
+          items: [
+            "HTTPS with a domain, an Application Load Balancer or Caddy, and TLS.",
+            "An Auto Scaling group across two zones, or ECS, instead of one instance.",
+            "Amazon RDS with backups, or at least EBS snapshots, instead of PostgreSQL on the instance disk.",
+            "Store the password in SSM Parameter Store as a `SecureString` and write `.env` at boot.",
+            "Target the instance by tag so a replacement needs no GitHub variable change.",
+            "Remote Terraform state in S3 with locking.",
+            "Container logs in CloudWatch and an alarm on the health check.",
+          ],
+        },
+      ],
+    },
+  },
   {
     slug: "ecommerce-order-reliability",
     title: "E-Commerce Order Reliability on AWS",
