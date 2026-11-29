@@ -21,14 +21,15 @@ function firstCodeBlock(project: Project) {
 }
 
 function Thumbnail({ project, sizes }: { project: Project; sizes: string }) {
-  if (project.coverImage) {
+  const image = project.diagram ?? project.coverImage;
+  if (image) {
     return (
       <Image
-        src={project.coverImage.src}
+        src={image.src}
         alt=""
         fill
         sizes={sizes}
-        className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]"
+        className="object-contain p-4 transition-transform duration-[1200ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03] sm:p-6"
       />
     );
   }
@@ -119,7 +120,12 @@ export function ProjectCard({
         <p className="mt-5 text-[0.9375rem] leading-7 text-silver">{project.summary}</p>
 
         <div className="mt-7">
-          <TagList tags={project.tags} label={`${copy.technologiesUsedIn} ${project.title}`} limit={isFeature ? 6 : 4} />
+          <TagList
+            tags={project.tags}
+            label={`${copy.technologiesUsedIn} ${project.title}`}
+            limit={isFeature ? 6 : 4}
+            variant="gold"
+          />
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-4 pt-10">

@@ -1,12 +1,25 @@
-export function Tag({ children }: { children: string }) {
-  return (
-    <span className="inline-flex items-center border border-hairline px-2.5 py-1 font-mono text-[0.6875rem] uppercase leading-4 tracking-[0.08em] text-silver">
-      {children}
-    </span>
-  );
+type TagVariant = "default" | "gold";
+
+export function Tag({ children, variant = "default" }: { children: string; variant?: TagVariant }) {
+  const styles =
+    variant === "gold"
+      ? "border border-gold bg-gold/15 px-3 py-1.5 font-mono text-[0.75rem] font-medium uppercase leading-4 tracking-[0.12em] text-[#efd4a0] shadow-[0_0_0_1px_rgb(197_163_106_/_0.25)]"
+      : "border border-hairline px-2.5 py-1 font-mono text-[0.6875rem] uppercase leading-4 tracking-[0.08em] text-silver";
+
+  return <span className={`inline-flex items-center ${styles}`}>{children}</span>;
 }
 
-export function TagList({ tags, label, limit }: { tags: string[]; label: string; limit?: number }) {
+export function TagList({
+  tags,
+  label,
+  limit,
+  variant = "default",
+}: {
+  tags: string[];
+  label: string;
+  limit?: number;
+  variant?: TagVariant;
+}) {
   const shown = limit ? tags.slice(0, limit) : tags;
   const hidden = tags.length - shown.length;
 
@@ -14,12 +27,16 @@ export function TagList({ tags, label, limit }: { tags: string[]; label: string;
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {shown.map((tag) => (
         <li key={tag}>
-          <Tag>{tag}</Tag>
+          <Tag variant={variant}>{tag}</Tag>
         </li>
       ))}
       {hidden > 0 ? (
         <li>
-          <span className="inline-flex items-center px-1 py-1 font-mono text-[0.6875rem] leading-4 text-silver">
+          <span
+            className={`inline-flex items-center px-1 py-1 font-mono leading-4 ${
+              variant === "gold" ? "text-[0.75rem] text-gold" : "text-[0.6875rem] text-silver"
+            }`}
+          >
             +{hidden}
             <span className="sr-only"> more: {tags.slice(shown.length).join(", ")}</span>
           </span>

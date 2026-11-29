@@ -107,11 +107,16 @@ function buildSections(project: Project, copy: UiCopy): Section[] {
           title: copy.stack,
           wide: true,
           content: (
-            <dl className="grid border-l border-t border-hairline sm:grid-cols-2">
+            <dl className="grid gap-3 sm:grid-cols-2">
               {project.stack.map((item) => (
-                <div key={item.name} className="border-b border-r border-hairline p-6 transition-colors duration-500 hover:bg-card">
-                  <dt className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-gold">{item.name}</dt>
-                  <dd className="mt-2 text-sm leading-6 text-silver">{item.purpose}</dd>
+                <div
+                  key={item.name}
+                  className="border border-gold/45 bg-gold/8 p-6 transition-colors duration-500 hover:border-gold hover:bg-gold/14"
+                >
+                  <dt className="font-mono text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-[#efd4a0]">
+                    {item.name}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-6 text-ivory/80">{item.purpose}</dd>
                 </div>
               ))}
             </dl>
@@ -235,7 +240,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </dl>
 
           <div className="mt-10 animate-rise [animation-delay:360ms]">
-            <TagList tags={project.tags} label={copy.technologies} />
+            <TagList tags={project.tags} label={copy.technologies} variant="gold" />
           </div>
         </Container>
       </header>

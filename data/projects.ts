@@ -159,9 +159,9 @@ export const projects: Project[] = [
     kind: "Case study",
     featured: true,
     tags: ["AWS", "Terraform", "Docker", "GitHub Actions", "OIDC", "SSM", "EC2", "PostgreSQL"],
-    coverImage: taskItUpCover,
+    coverImage: taskItUpDiagram,
     diagram: taskItUpDiagram,
-    screenshots: taskItUpScreenshots,
+    screenshots: [taskItUpCover, ...taskItUpScreenshots],
     repositoryUrl: "https://github.com/ayberkgerey/aws-3tier-taskapp",
     stack: [
       { name: "Amazon VPC", purpose: "One public subnet in eu-central-1a, internet gateway, no NAT gateway" },
