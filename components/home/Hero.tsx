@@ -1,3 +1,4 @@
+import { SnakeCopy } from "@/components/home/SnakeCopy";
 import { Container } from "@/components/layout/Container";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { Portrait } from "@/components/ui/Portrait";
@@ -12,7 +13,7 @@ function Headline({ headline, highlight }: { headline: string; highlight: string
   return (
     <>
       {headline.slice(0, index)}
-      <em className="headline-shine font-normal italic text-gold">{highlight}</em>
+      <em className="font-normal italic text-gold">{highlight}</em>
       {headline.slice(index + highlight.length)}
     </>
   );
@@ -34,15 +35,17 @@ export function Hero() {
       <Container className="grid min-h-[calc(100svh-4.5rem)] items-center gap-16 py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:py-24">
         <div>
           <Eyebrow className="animate-rise">{profile.label}</Eyebrow>
-          <h1
-            id="hero-title"
-            className="mt-8 animate-rise font-serif text-[3.25rem] font-medium leading-[0.98] tracking-[-0.02em] text-ivory [animation-delay:120ms] text-balance sm:text-7xl lg:text-[5.5rem]"
-          >
-            <Headline headline={profile.headline} highlight={profile.headlineHighlight} />
-          </h1>
-          <p className="mt-10 max-w-xl animate-rise text-lg leading-8 text-silver [animation-delay:240ms]">
-            {profile.intro}
-          </p>
+          <SnakeCopy>
+            <h1
+              id="hero-title"
+              className="mt-8 animate-rise font-serif text-[3.25rem] font-medium leading-[0.98] tracking-[-0.02em] text-ivory [animation-delay:120ms] text-balance sm:text-7xl lg:text-[5.5rem]"
+            >
+              <Headline headline={profile.headline} highlight={profile.headlineHighlight} />
+            </h1>
+            <p className="mt-10 max-w-xl animate-rise text-lg leading-8 text-silver [animation-delay:240ms]">
+              {profile.intro}
+            </p>
+          </SnakeCopy>
           <div className="mt-12 flex animate-rise flex-wrap items-center gap-4 [animation-delay:360ms]">
             <ButtonLink href="/projects">
               {copy.exploreProjects} <ButtonArrow />
