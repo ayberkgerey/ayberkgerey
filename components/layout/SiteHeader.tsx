@@ -10,7 +10,7 @@ function ContactLink({ className = "" }: { className?: string }) {
   return (
     <a
       href={`mailto:${profile.email}`}
-      className={`inline-flex items-center border border-line-strong px-4 py-2 text-[0.75rem] uppercase tracking-[0.14em] text-ivory transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-obsidian ${className}`}
+      className={`inline-flex items-center border border-line-strong px-4 py-2 text-[0.75rem] uppercase tracking-[0.14em] text-ivory shadow-[inset_0_1px_0_rgb(255_255_255_/_0.08)] transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-obsidian ${className}`}
     >
       {ui.contact}
     </a>
@@ -23,7 +23,7 @@ export function SiteHeader() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-50 border-b border-hairline bg-obsidian/75 backdrop-blur-xl"
+      className="header-shine sticky top-0 z-50 border-b border-hairline bg-obsidian/75 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[78rem] items-center justify-between gap-6 px-6 sm:px-10 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="group flex items-center gap-3 justify-self-start">

@@ -69,7 +69,7 @@ export function SiteNav({
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-center bg-gold transition-transform duration-500 ease-[var(--ease-luxe)] ${
+                  className={`nav-rule absolute inset-x-0 -bottom-0.5 h-px origin-center bg-gold transition-transform duration-500 ease-[var(--ease-luxe)] ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
                   }`}
                 />

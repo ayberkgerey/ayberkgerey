@@ -6,10 +6,14 @@ function CornerMarks() {
   const mark = "absolute size-5 border-gold/70";
   return (
     <span aria-hidden="true">
-      <span className={`${mark} -left-px -top-px border-l border-t`} />
-      <span className={`${mark} -right-px -top-px border-r border-t`} />
-      <span className={`${mark} -bottom-px -left-px border-b border-l`} />
-      <span className={`${mark} -bottom-px -right-px border-b border-r`} />
+      <span className={`${mark} corner-x -left-px -top-px border-t`} />
+      <span className={`${mark} corner-y -left-px -top-px border-l`} />
+      <span className={`${mark} corner-x-end -right-px -top-px border-t`} />
+      <span className={`${mark} corner-y -right-px -top-px border-r`} />
+      <span className={`${mark} corner-x -bottom-px -left-px border-b`} />
+      <span className={`${mark} corner-y-end -bottom-px -left-px border-l`} />
+      <span className={`${mark} corner-x-end -bottom-px -right-px border-b`} />
+      <span className={`${mark} corner-y-end -bottom-px -right-px border-r`} />
     </span>
   );
 }
@@ -28,14 +32,14 @@ export function Portrait() {
 
       <div className="relative border border-line bg-card">
         {src ? (
-          <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
+          <div className="portrait-frame relative aspect-[4/5] overflow-hidden bg-charcoal">
             <Image
               src={src}
               alt={alt}
               fill
               priority
               sizes="(min-width: 1024px) 26rem, (min-width: 640px) 60vw, 90vw"
-              className="object-cover object-center"
+              className="portrait-kenburns object-cover object-center"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_72%,rgb(8_9_11_/_0.45)_100%)]" />
             <div
@@ -43,6 +47,7 @@ export function Portrait() {
               className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_12%,rgb(197_163_106_/_0.1),transparent_48%)] mix-blend-screen"
             />
             <div aria-hidden="true" className="bg-vignette absolute inset-0" />
+            <div aria-hidden="true" className="portrait-shine" />
           </div>
         ) : (
           <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#202124,#111214_70%)]">

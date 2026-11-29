@@ -12,7 +12,7 @@ function Headline({ headline, highlight }: { headline: string; highlight: string
   return (
     <>
       {headline.slice(0, index)}
-      <em className="font-normal italic text-gold">{highlight}</em>
+      <em className="headline-shine font-normal italic text-gold">{highlight}</em>
       {headline.slice(index + highlight.length)}
     </>
   );
@@ -26,7 +26,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#0b0c0f_0%,#08090b_70%)]" />
-        <div className="animate-drift absolute -right-[15%] -top-[25%] h-[85%] w-[70%] bg-[radial-gradient(closest-side,rgb(197_163_106_/_0.11),transparent)]" />
+        <div className="animate-drift absolute -right-[15%] -top-[25%] h-[90%] w-[75%] bg-[radial-gradient(closest-side,rgb(197_163_106_/_0.16),transparent)]" />
         <div className="bg-blueprint absolute inset-0 opacity-60" />
         <div className="bg-vignette absolute inset-0" />
       </div>

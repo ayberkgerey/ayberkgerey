@@ -58,12 +58,15 @@ export type NavItem = {
   href: string;
 };
 
+export type LearningMetal = "steel" | "platinum" | "gold" | "gunmetal" | "copper" | "palladium";
+
 /** One concrete skill from recent project work, shown on the home page. */
 export type RecentLearning = {
   skill: string;
   text: string;
   projectSlug: string;
   projectLabel: string;
+  metal: LearningMetal;
 };
 
 export type ExperienceItem = {
