@@ -20,10 +20,10 @@ export const uiTr: UiCopy = {
   learnedLatelyTitle: "Şimdi",
   learnedLatelyTitleRest: "kullandığım beceriler.",
   learnedLatelyDescription:
-    "Son projelerden çıkan, bir görüşmede anlatacağım becerilerin kısa listesi.",
+    "Son kurduğum sistemler: mimarileri, teknik kararları ve sırada neyi değiştiririm.",
   learnedFrom: "Proje",
-  previousLearning: "Önceki beceri",
-  nextLearning: "Sonraki beceri",
+  previousLearning: "Önceki proje",
+  nextLearning: "Sonraki proje",
   featuredProjects: "Öne çıkan projeler",
   selectedWork: "Seçtiğim",
   selectedWorkRest: "işler.",

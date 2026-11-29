@@ -1,25 +1,21 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Tag } from "@/components/ui/Tag";
-import type { RecentLearning } from "@/types/content";
+import { Children, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 const INTERVAL_MS = 4500;
 
-export function LearningsTrack({
-  items,
-  fromLabel,
+export function ProjectsTrack({
+  children,
   previousLabel,
   nextLabel,
   listLabel,
 }: {
-  items: readonly RecentLearning[];
-  fromLabel: string;
+  children: ReactNode;
   previousLabel: string;
   nextLabel: string;
   listLabel: string;
 }) {
+  const items = Children.toArray(children);
   const scrollerRef = useRef<HTMLUListElement>(null);
   const indexRef = useRef(0);
   const pausedRef = useRef(false);
@@ -103,6 +99,8 @@ export function LearningsTrack({
     };
   }, []);
 
+  if (items.length === 0) return null;
+
   return (
     <div className="learnings-track relative mt-10">
       <p id={labelId} className="sr-only">
@@ -128,22 +126,8 @@ export function LearningsTrack({
         }}
       >
         {items.map((item, index) => (
-          <li key={item.skill} className="learnings-slide snap-start">
-            <article className="learn-card flex h-full flex-col p-5 sm:p-6" data-metal={item.metal}>
-              <p className="relative z-10 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-[#c5ccd6]">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="relative z-10 mt-3">
-                <Tag variant="shine">{item.skill}</Tag>
-              </h3>
-              <p className="relative z-10 mt-4 text-[0.9375rem] leading-7 text-ivory">{item.text}</p>
-              <p className="relative z-10 mt-5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-silver">
-                {fromLabel}{" "}
-                <Link href={`/projects/${item.projectSlug}`} className="link-underline text-[#e8edf3] hover:text-ivory">
-                  {item.projectLabel}
-                </Link>
-              </p>
-            </article>
+          <li key={index} className="project-slide snap-start">
+            {item}
           </li>
         ))}
       </ul>

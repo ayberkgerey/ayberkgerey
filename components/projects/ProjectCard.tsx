@@ -83,17 +83,21 @@ export function ProjectCard({
   return (
     <article
       className={`group relative grid overflow-hidden border border-line bg-card transition-[border-color,box-shadow] duration-700 ease-[var(--ease-luxe)] hover:border-line-strong hover:shadow-[0_30px_80px_-40px_rgb(197_163_106_/_0.35)] ${
-        isFeature ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]" : "h-full grid-rows-[auto_1fr]"
+        isFeature
+          ? "md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+          : "h-full grid-rows-[auto_1fr]"
       }`}
     >
       <div
         className={`relative overflow-hidden border-line bg-charcoal ${
-          isFeature ? "aspect-[16/10] border-b lg:aspect-auto lg:min-h-[26rem] lg:border-b-0 lg:border-r" : "aspect-[16/10] border-b"
+          isFeature
+            ? "aspect-[16/10] border-b md:aspect-auto md:min-h-[22rem] md:border-b-0 md:border-r"
+            : "aspect-[16/10] border-b"
         }`}
       >
         <Thumbnail
           project={project}
-          sizes={isFeature ? "(min-width: 1024px) 42rem, 100vw" : "(min-width: 768px) 38rem, 100vw"}
+          sizes={isFeature ? "(min-width: 768px) 42rem, 100vw" : "(min-width: 768px) 38rem, 100vw"}
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_9_11_/_0)_60%,rgb(8_9_11_/_0.5))]" />
       </div>

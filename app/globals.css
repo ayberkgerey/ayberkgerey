@@ -255,7 +255,8 @@
     display: none;
   }
 
-  .learnings-slide {
+  .learnings-slide,
+  .project-slide {
     flex: 0 0 86%;
     min-width: 0;
   }
@@ -264,6 +265,14 @@
     .learnings-slide {
       flex-basis: 44%;
     }
+
+    .project-slide {
+      flex-basis: 92%;
+    }
+  }
+
+  .project-slide .group {
+    height: 100%;
   }
 
   .learn-nav {

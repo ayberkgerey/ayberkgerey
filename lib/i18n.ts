@@ -110,10 +110,10 @@ export const ui: UiCopy = {
   learnedLatelyTitle: "What I just",
   learnedLatelyTitleRest: "put to work.",
   learnedLatelyDescription:
-    "A short list of skills from the latest builds — the ones I would walk through in an interview.",
+    "The latest builds, with their architecture, the decisions behind them, and what I would change next.",
   learnedFrom: "From",
-  previousLearning: "Previous skill",
-  nextLearning: "Next skill",
+  previousLearning: "Previous project",
+  nextLearning: "Next project",
   featuredProjects: "Featured projects",
   selectedWork: "Selected",
   selectedWorkRest: "work.",
