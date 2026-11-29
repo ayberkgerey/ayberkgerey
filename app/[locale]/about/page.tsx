@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { DotList, TagList } from "@/components/ui/Tag";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { getAbout, getCertifications, getExperience, getProfile, getSkills } from "@/lib/content";
 import { isLocale, ui } from "@/lib/i18n";
 
@@ -186,7 +186,17 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </AboutSection>
 
         <AboutSection id="contact" index={8} title={copy.aboutContactTitle}>
-          <ul className="grid max-w-3xl gap-4 sm:grid-cols-3">
+          <ul className="grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li>
+              <a href={profile.phone.whatsapp} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
+                <WhatsAppIcon className="size-5 text-gold" />
+                <span className="min-w-0">
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">{copy.whatsapp}</span>
+                  <span className="mt-1 block">{profile.phone.display}</span>
+                </span>
+                <span className="sr-only">{copy.opensInNewTab}</span>
+              </a>
+            </li>
             <li>
               <a href={`mailto:${profile.email}`} className={contactLinkClass}>
                 <MailIcon className="size-5 text-gold" />

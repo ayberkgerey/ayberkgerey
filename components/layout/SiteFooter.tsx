@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Monogram } from "@/components/ui/Monogram";
 import { getProfile } from "@/lib/content";
 import { localizeHref, navItems, ui, type Locale } from "@/lib/i18n";
@@ -41,6 +41,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div>
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{copy.contact}</p>
             <ul className="mt-5 space-y-3">
+              <li>
+                <a href={profile.phone.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <WhatsAppIcon /> {profile.phone.display}
+                  <span className="sr-only">
+                    {copy.whatsapp} {copy.opensInNewTab}
+                  </span>
+                </a>
+              </li>
               <li>
                 <a href={`mailto:${profile.email}`} className={linkClass}>
                   <MailIcon /> {profile.email}

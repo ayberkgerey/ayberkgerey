@@ -20,6 +20,10 @@ export const profile = {
   },
 
   email: "ayberkgerey@gmail.com",
+  phone: {
+    display: "+90 545 294 57 44",
+    whatsapp: "https://wa.me/905452945744",
+  },
   links: {
     github: "https://github.com/ayberkgerey",
     linkedin: "https://www.linkedin.com/in/ayberkgerey/",

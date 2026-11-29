@@ -48,7 +48,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <div className="flex items-center justify-between gap-4 border-t border-line pt-6">
               <LanguageSwitcher locale={locale} ui={copy} />
               <div className="flex items-center gap-4">
-                <SocialLinks />
+                <SocialLinks locale={locale} />
                 <ContactLink locale={locale} />
               </div>
             </div>
@@ -57,7 +57,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="hidden items-center gap-5 justify-self-end md:flex">
           <LanguageSwitcher locale={locale} ui={copy} />
-          <SocialLinks />
+          <SocialLinks locale={locale} />
           <span aria-hidden="true" className="h-5 w-px bg-line-strong" />
           <ContactLink locale={locale} />
         </div>

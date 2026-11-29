@@ -65,6 +65,7 @@ export type UiCopy = {
   skillsUsedAt: string;
   noCertifications: string;
   email: string;
+  whatsapp: string;
   network: string;
   code: string;
   projectsEyebrow: string;
@@ -156,6 +157,7 @@ export const ui: Record<Locale, UiCopy> = {
     skillsUsedAt: "Skills used at",
     noCertifications: "No certifications listed yet.",
     email: "Email",
+    whatsapp: "WhatsApp",
     network: "Network",
     code: "Code",
     projectsEyebrow: "Projects",
@@ -247,6 +249,7 @@ export const ui: Record<Locale, UiCopy> = {
     skillsUsedAt: "Kullanılan yetenekler",
     noCertifications: "Henüz listelenmiş sertifika yok.",
     email: "E-posta",
+    whatsapp: "WhatsApp",
     network: "Ağ",
     code: "Kod",
     projectsEyebrow: "Projeler",
