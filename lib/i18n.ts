@@ -13,6 +13,11 @@ export type UiCopy = {
   exploreProjects: string;
   myJourney: string;
   currentFocus: string;
+  learnedLately: string;
+  learnedLatelyTitle: string;
+  learnedLatelyTitleRest: string;
+  learnedLatelyDescription: string;
+  learnedFrom: string;
   featuredProjects: string;
   selectedWork: string;
   selectedWorkRest: string;
@@ -99,6 +104,12 @@ export const ui: UiCopy = {
   exploreProjects: "Explore Projects",
   myJourney: "My Journey",
   currentFocus: "Current technical focus",
+  learnedLately: "What I learned lastly",
+  learnedLatelyTitle: "What I just",
+  learnedLatelyTitleRest: "put to work.",
+  learnedLatelyDescription:
+    "A short list of skills from the latest builds — the ones I would walk through in an interview.",
+  learnedFrom: "From",
   featuredProjects: "Featured projects",
   selectedWork: "Selected",
   selectedWorkRest: "work.",

@@ -1,4 +1,4 @@
-import type { Certification, ExperienceItem, SkillGroup } from "@/types/content";
+import type { Certification, ExperienceItem, RecentLearning, SkillGroup } from "@/types/content";
 
 export const profile = {
   name: "Ayberk Gerey",
@@ -68,6 +68,56 @@ export const profile = {
       text: "Designing systems for availability, security, and cost, with the decisions written down.",
     },
   ],
+
+  /** Recruiter-facing skills from the latest projects. Shown on the home page. */
+  learningHighlights: [
+    "GitHub Actions",
+    "GHCR",
+    "OIDC",
+    "Terraform",
+    "Docker",
+    "SSM",
+    "SQS",
+    "Lambda",
+  ],
+  recentLearnings: [
+    {
+      skill: "GitHub Actions",
+      text: "I wired CI/CD so every push to main is tested, then built, then deployed. No copying files by hand.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "GHCR",
+      text: "I publish Docker images to GitHub Container Registry, tagged with the commit SHA, so the server runs a known build.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "GitHub OIDC",
+      text: "GitHub assumes an AWS role for the job. There are no long-lived access keys in secrets.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "AWS Systems Manager",
+      text: "I deploy and open a shell without SSH. Port 22 stays closed.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "Terraform",
+      text: "The VPC, EC2 instance, and IAM roles are code I can plan and recreate.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "SQS, Lambda, DLQ",
+      text: "Orders wait in a queue. After three failed receives, a poison message is isolated — not lost in a crash.",
+      projectSlug: "ecommerce-order-reliability",
+      projectLabel: "Order Reliability",
+    },
+  ] as const satisfies readonly RecentLearning[],
 };
 
 export const about = {

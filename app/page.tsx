@@ -1,6 +1,7 @@
 import { CurrentFocus } from "@/components/home/CurrentFocus";
 import { Hero } from "@/components/home/Hero";
 import { JourneyPreview } from "@/components/home/JourneyPreview";
+import { LearnedLately } from "@/components/home/LearnedLately";
 import { Container } from "@/components/layout/Container";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
@@ -15,6 +16,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CurrentFocus />
+      <LearnedLately />
 
       {featured.length > 0 ? (
         <section aria-labelledby="projects-title" className="relative py-28 sm:py-36">

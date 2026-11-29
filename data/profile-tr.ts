@@ -52,6 +52,54 @@ export const profileTr = {
       text: "Erişilebilir, güvenli ve maliyetini bilerek yönetilen sistemler tasarlamak; kararları yazılı bırakmak.",
     },
   ],
+  learningHighlights: [
+    "GitHub Actions",
+    "GHCR",
+    "OIDC",
+    "Terraform",
+    "Docker",
+    "SSM",
+    "SQS",
+    "Lambda",
+  ],
+  recentLearnings: [
+    {
+      skill: "GitHub Actions",
+      text: "Her main push’ında test, derleme ve dağıtım çalışan bir CI/CD hattı kurdum. Dosyaları elle kopyalamıyorum.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "GHCR",
+      text: "Docker imajlarını commit SHA ile GitHub Container Registry’ye yayımlıyorum; sunucu bilinen bir derlemeyi çalıştırıyor.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "GitHub OIDC",
+      text: "GitHub, iş süresince bir AWS rolü alıyor. Secret’larda uzun ömürlü erişim anahtarı yok.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "AWS Systems Manager",
+      text: "SSH açmadan dağıtım yapıyor ve kabuğa giriyorum. 22. port kapalı kalıyor.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "Terraform",
+      text: "VPC, EC2 ve IAM rolleri planlayıp yeniden kurabildiğim kod.",
+      projectSlug: "aws-3tier-taskapp",
+      projectLabel: "Task It Up",
+    },
+    {
+      skill: "SQS, Lambda, DLQ",
+      text: "Siparişler kuyrukta bekliyor. Üç başarısız alımdan sonra zehirli mesaj kaybolmuyor, ayrı tutuluyor.",
+      projectSlug: "ecommerce-order-reliability",
+      projectLabel: "Sipariş güvenilirliği",
+    },
+  ],
 };
 
 export const aboutTr: typeof about = {

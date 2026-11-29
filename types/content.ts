@@ -58,6 +58,14 @@ export type NavItem = {
   href: string;
 };
 
+/** One concrete skill from recent project work, shown on the home page. */
+export type RecentLearning = {
+  skill: string;
+  text: string;
+  projectSlug: string;
+  projectLabel: string;
+};
+
 export type ExperienceItem = {
   role: string;
   company: string;

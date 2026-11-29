@@ -87,6 +87,17 @@
   }
 }
 
+@keyframes section-shine {
+  0%,
+  40% {
+    transform: translateX(-55%) skewX(-18deg);
+  }
+  78%,
+  100% {
+    transform: translateX(55%) skewX(-18deg);
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -176,6 +187,66 @@
     transform: translateX(-70%) skewX(-18deg);
     pointer-events: none;
   }
+
+  .learn-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 1.25rem;
+    border: 1px solid rgb(214 219 226 / 0.32);
+    background: linear-gradient(165deg, rgb(236 240 245 / 0.09), rgb(23 23 25 / 0.92) 42%, rgb(17 18 20 / 0.96));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 0 0 1px rgb(192 198 208 / 0.08);
+    transition:
+      border-color 0.5s var(--ease-luxe),
+      box-shadow 0.5s var(--ease-luxe),
+      transform 0.5s var(--ease-luxe);
+  }
+
+  .learn-card::after {
+    content: "";
+    position: absolute;
+    inset: -30% -50%;
+    background: linear-gradient(
+      105deg,
+      transparent 38%,
+      rgb(255 255 255 / 0.04) 46%,
+      rgb(255 255 255 / 0.22) 50%,
+      rgb(255 255 255 / 0.04) 54%,
+      transparent 62%
+    );
+    transform: translateX(-70%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .learn-card:hover {
+    border-color: rgb(232 237 243 / 0.55);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      0 18px 50px -24px rgb(214 219 226 / 0.28);
+    transform: translateY(-2px);
+  }
+
+  .section-shine {
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .section-shine::after {
+    content: "";
+    position: absolute;
+    inset: -20% -40%;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgb(255 255 255 / 0.03) 48%,
+      rgb(255 255 255 / 0.12) 50%,
+      rgb(255 255 255 / 0.03) 52%,
+      transparent 58%
+    );
+    transform: translateX(-55%) skewX(-18deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -189,6 +260,30 @@
 
   .tag-shine::after {
     animation: tag-shine 2.8s ease-in-out infinite;
+  }
+
+  .learn-card::after {
+    animation: tag-shine 4.2s ease-in-out infinite;
+  }
+
+  .learned-grid > li:nth-child(2n) .learn-card::after {
+    animation-delay: 0.7s;
+  }
+
+  .learned-grid > li:nth-child(3n) .learn-card::after {
+    animation-delay: 1.4s;
+  }
+
+  .learned-highlights li:nth-child(odd) .tag-shine::after {
+    animation-delay: 0.45s;
+  }
+
+  .learned-highlights li:nth-child(3n) .tag-shine::after {
+    animation-delay: 0.9s;
+  }
+
+  .section-shine::after {
+    animation: section-shine 6.5s ease-in-out infinite;
   }
 
   @supports (animation-timeline: view()) {
