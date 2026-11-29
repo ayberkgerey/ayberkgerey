@@ -42,10 +42,10 @@ export function Hero() {
             >
               <Headline headline={profile.headline} highlight={profile.headlineHighlight} />
             </h1>
-            <p className="mt-10 max-w-xl animate-rise text-lg leading-8 text-silver [animation-delay:240ms]">
-              {profile.intro}
-            </p>
           </SnakeCopy>
+          <p className="mt-10 max-w-xl animate-rise text-lg leading-8 text-silver [animation-delay:240ms]">
+            {profile.intro}
+          </p>
           <div className="mt-12 flex animate-rise flex-wrap items-center gap-4 [animation-delay:360ms]">
             <ButtonLink href="/projects">
               {copy.exploreProjects} <ButtonArrow />
