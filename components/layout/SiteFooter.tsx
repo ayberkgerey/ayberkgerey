@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { mainNav } from "@/data/navigation";
-import { profile } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
 import { Monogram } from "@/components/ui/Monogram";
+import { getProfile } from "@/lib/content";
+import { localizeHref, navItems, ui, type Locale } from "@/lib/i18n";
 
 const linkClass = "link-underline inline-flex items-center gap-3 pb-0.5 text-sm text-silver hover:text-ivory";
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const profile = getProfile(locale);
+  const copy = ui[locale];
+  const items = navItems[locale];
+
   return (
     <footer className="relative mt-32 bg-charcoal">
       <div aria-hidden="true" className="gold-rule" />
@@ -21,12 +25,12 @@ export function SiteFooter() {
             <p className="mt-5 max-w-sm text-sm leading-6 text-silver">{profile.role}</p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Index</p>
+          <nav aria-label={copy.footerAria}>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{copy.index}</p>
             <ul className="mt-5 space-y-3">
-              {mainNav.map((item) => (
+              {items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
+                  <Link href={localizeHref(item.href, locale)} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
@@ -35,7 +39,7 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Contact</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">{copy.contact}</p>
             <ul className="mt-5 space-y-3">
               <li>
                 <a href={`mailto:${profile.email}`} className={linkClass}>
@@ -45,13 +49,13 @@ export function SiteFooter() {
               <li>
                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <LinkedInIcon /> LinkedIn
-                  <span className="sr-only">(opens in a new tab)</span>
+                  <span className="sr-only">{copy.opensInNewTab}</span>
                 </a>
               </li>
               <li>
                 <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <GitHubIcon /> GitHub
-                  <span className="sr-only">(opens in a new tab)</span>
+                  <span className="sr-only">{copy.opensInNewTab}</span>
                 </a>
               </li>
             </ul>

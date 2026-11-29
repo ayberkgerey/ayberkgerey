@@ -3,12 +3,14 @@ import Link from "next/link";
 import type { ContentBlock, Project } from "@/types/content";
 import { TagList } from "@/components/ui/Tag";
 import { GitHubIcon } from "@/components/ui/Icons";
+import { localizeHref, ui, type Locale } from "@/lib/i18n";
 
 type ProjectCardProps = {
   project: Project;
   index: number;
   variant?: "feature" | "grid";
   headingLevel?: "h2" | "h3";
+  locale: Locale;
 };
 
 function firstCodeBlock(project: Project) {
@@ -67,8 +69,15 @@ function CardArrow() {
   );
 }
 
-export function ProjectCard({ project, index, variant = "grid", headingLevel: Heading = "h3" }: ProjectCardProps) {
-  const href = `/projects/${project.slug}`;
+export function ProjectCard({
+  project,
+  index,
+  variant = "grid",
+  headingLevel: Heading = "h3",
+  locale,
+}: ProjectCardProps) {
+  const copy = ui[locale];
+  const href = localizeHref(`/projects/${project.slug}`, locale);
   const number = String(index + 1).padStart(2, "0");
   const isFeature = variant === "feature";
 
@@ -112,7 +121,7 @@ export function ProjectCard({ project, index, variant = "grid", headingLevel: He
         <p className="mt-5 text-[0.9375rem] leading-7 text-silver">{project.summary}</p>
 
         <div className="mt-7">
-          <TagList tags={project.tags} label={`Technologies used in ${project.title}`} limit={isFeature ? 6 : 4} />
+          <TagList tags={project.tags} label={`${copy.technologiesUsedIn} ${project.title}`} limit={isFeature ? 6 : 4} />
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-4 pt-10">
@@ -124,8 +133,10 @@ export function ProjectCard({ project, index, variant = "grid", headingLevel: He
               className="relative z-10 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-silver transition-colors duration-300 hover:text-gold"
             >
               <GitHubIcon className="size-3.5" />
-              Repository
-              <span className="sr-only">for {project.title} on GitHub (opens in a new tab)</span>
+              {copy.repository}
+              <span className="sr-only">
+                {copy.repositoryFor} {project.title} {copy.opensInNewTab}
+              </span>
             </a>
           ) : (
             <span />

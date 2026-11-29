@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { about, certifications, experience, profile, skills } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { DotList, TagList } from "@/components/ui/Tag";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { getAbout, getCertifications, getExperience, getProfile, getSkills } from "@/lib/content";
+import { isLocale, ui } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Ayberk Gerey's background in mobile and web software engineering, the move toward cloud architecture, experience, and skills.",
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return { title: "About" };
+  const copy = ui[raw];
+  return { title: copy.aboutEyebrow, description: copy.aboutDescription };
+}
 
 function AboutSection({
   id,
@@ -54,17 +57,26 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 const contactLinkClass =
   "group flex items-center gap-4 border border-line bg-card px-5 py-4 text-sm text-ivory transition-colors duration-500 hover:border-gold";
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale = raw;
+  const copy = ui[locale];
+  const profile = getProfile(locale);
+  const about = getAbout(locale);
+  const experience = getExperience(locale);
+  const skills = getSkills(locale);
+  const certifications = getCertifications(locale);
   const [lead, ...restOfIntro] = about.introduction;
 
   return (
     <>
-      <PageHeader eyebrow="About" title={profile.name}>
+      <PageHeader eyebrow={copy.aboutEyebrow} title={profile.name}>
         <p className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-gold">{profile.label}</p>
       </PageHeader>
 
       <Container>
-        <AboutSection id="introduction" index={1} title="Introduction">
+        <AboutSection id="introduction" index={1} title={copy.aboutIntroTitle}>
           <p className="max-w-3xl font-serif text-[1.75rem] leading-[1.35] text-ivory sm:text-[2rem]">{lead}</p>
           {restOfIntro.length > 0 ? (
             <div className="mt-8">
@@ -73,19 +85,19 @@ export default function AboutPage() {
           ) : null}
         </AboutSection>
 
-        <AboutSection id="background" index={2} title="Software Engineering Background">
+        <AboutSection id="background" index={2} title={copy.aboutBackgroundTitle}>
           <Prose paragraphs={about.softwareBackground} />
         </AboutSection>
 
-        <AboutSection id="transition" index={3} title="Transition Toward Cloud Architecture">
+        <AboutSection id="transition" index={3} title={copy.aboutTransitionTitle}>
           <Prose paragraphs={about.transition} />
         </AboutSection>
 
-        <AboutSection id="focus" index={4} title="Current Technical Focus">
-          <DotList items={profile.focusAreas} label="Current focus areas" />
+        <AboutSection id="focus" index={4} title={copy.aboutFocusTitle}>
+          <DotList items={profile.focusAreas} label={copy.focusAreasLabel} />
         </AboutSection>
 
-        <AboutSection id="experience" index={5} title="Professional Experience">
+        <AboutSection id="experience" index={5} title={copy.aboutExperienceTitle}>
           <ol className="border-l border-line">
             {experience.map((item) => (
               <li key={`${item.company}-${item.period}`} className="relative max-w-3xl pb-14 pl-8 last:pb-0 sm:pl-10">
@@ -107,7 +119,7 @@ export default function AboutPage() {
                         className="link-underline text-gold"
                       >
                         {item.website.replace(/^https?:\/\//, "")}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="sr-only"> {copy.opensInNewTab}</span>
                       </a>
                     </>
                   ) : null}
@@ -124,7 +136,7 @@ export default function AboutPage() {
                 ) : null}
                 {item.skills && item.skills.length > 0 ? (
                   <div className="mt-6">
-                    <TagList tags={item.skills} label={`Skills used at ${item.company}`} />
+                    <TagList tags={item.skills} label={`${copy.skillsUsedAt} ${item.company}`} />
                   </div>
                 ) : null}
               </li>
@@ -132,7 +144,7 @@ export default function AboutPage() {
           </ol>
         </AboutSection>
 
-        <AboutSection id="skills" index={6} title="Skills">
+        <AboutSection id="skills" index={6} title={copy.aboutSkillsTitle}>
           <div className="divide-y divide-hairline border-y border-hairline">
             {skills.map((group) => (
               <div key={group.label} className="grid gap-4 py-7 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8">
@@ -143,7 +155,7 @@ export default function AboutPage() {
           </div>
         </AboutSection>
 
-        <AboutSection id="certifications" index={7} title="Certifications">
+        <AboutSection id="certifications" index={7} title={copy.aboutCertificationsTitle}>
           {certifications.length > 0 ? (
             <ul className="space-y-6">
               {certifications.map((certification) => (
@@ -169,17 +181,17 @@ export default function AboutPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-[0.9375rem] text-silver">No certifications listed yet.</p>
+            <p className="text-[0.9375rem] text-silver">{copy.noCertifications}</p>
           )}
         </AboutSection>
 
-        <AboutSection id="contact" index={8} title="Contact">
+        <AboutSection id="contact" index={8} title={copy.aboutContactTitle}>
           <ul className="grid max-w-3xl gap-4 sm:grid-cols-3">
             <li>
               <a href={`mailto:${profile.email}`} className={contactLinkClass}>
                 <MailIcon className="size-5 text-gold" />
                 <span className="min-w-0">
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">Email</span>
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">{copy.email}</span>
                   <span className="mt-1 block truncate">{profile.email}</span>
                 </span>
               </a>
@@ -188,20 +200,20 @@ export default function AboutPage() {
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
                 <LinkedInIcon className="size-5 text-gold" />
                 <span>
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">Network</span>
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">{copy.network}</span>
                   <span className="mt-1 block">LinkedIn</span>
                 </span>
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only">{copy.opensInNewTab}</span>
               </a>
             </li>
             <li>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
                 <GitHubIcon className="size-5 text-gold" />
                 <span>
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">Code</span>
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-silver">{copy.code}</span>
                   <span className="mt-1 block">GitHub</span>
                 </span>
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only">{copy.opensInNewTab}</span>
               </a>
             </li>
           </ul>

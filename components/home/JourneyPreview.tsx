@@ -1,7 +1,8 @@
-import { profile } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { getProfile } from "@/lib/content";
+import { localizeHref, ui, type Locale } from "@/lib/i18n";
 
 function ArchitectureLines() {
   return (
@@ -31,7 +32,10 @@ function ArchitectureLines() {
   );
 }
 
-export function JourneyPreview() {
+export function JourneyPreview({ locale }: { locale: Locale }) {
+  const profile = getProfile(locale);
+  const copy = ui[locale];
+
   return (
     <section aria-labelledby="journey-title" className="relative isolate overflow-hidden border-y border-hairline bg-charcoal">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -44,7 +48,7 @@ export function JourneyPreview() {
 
       <Container className="py-28 sm:py-36">
         <div className="reveal max-w-3xl">
-          <Eyebrow>Professional journey</Eyebrow>
+          <Eyebrow>{copy.professionalJourney}</Eyebrow>
           <h2 id="journey-title" className="mt-6 font-serif text-5xl font-medium leading-[1] tracking-[-0.02em] text-ivory sm:text-7xl">
             {profile.journeyTitle.split(" ").slice(0, -1).join(" ")}{" "}
             <em className="font-normal italic text-gold">{profile.journeyTitle.split(" ").at(-1)}</em>
@@ -72,8 +76,8 @@ export function JourneyPreview() {
         </ol>
 
         <div className="mt-16">
-          <ButtonLink href="/about" variant="text">
-            Read the full story <ButtonArrow />
+          <ButtonLink href={localizeHref("/about", locale)} variant="text">
+            {copy.readFullStory} <ButtonArrow />
           </ButtonLink>
         </div>
       </Container>

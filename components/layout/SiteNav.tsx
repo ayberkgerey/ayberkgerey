@@ -6,11 +6,26 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { NavItem } from "@/types/content";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  if (href === "/" || href === "/tr") {
+    return pathname === href;
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteNav({ items, mobileExtras }: { items: NavItem[]; mobileExtras?: ReactNode }) {
-  const pathname = usePathname();
+export function SiteNav({
+  items,
+  mobileExtras,
+  openMenuLabel,
+  closeMenuLabel,
+  navAria,
+}: {
+  items: NavItem[];
+  mobileExtras?: ReactNode;
+  openMenuLabel: string;
+  closeMenuLabel: string;
+  navAria: string;
+}) {
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [previousPathname, setPreviousPathname] = useState(pathname);
   const menuId = useId();
@@ -38,7 +53,7 @@ export function SiteNav({ items, mobileExtras }: { items: NavItem[]; mobileExtra
   }, [open]);
 
   return (
-    <nav aria-label="Main">
+    <nav aria-label={navAria}>
       <ul className="hidden items-center gap-10 md:flex">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
@@ -72,7 +87,7 @@ export function SiteNav({ items, mobileExtras }: { items: NavItem[]; mobileExtra
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        <span className="sr-only">{open ? closeMenuLabel : openMenuLabel}</span>
         <span aria-hidden="true" className="relative block h-3 w-6">
           <span
             className={`absolute left-0 h-px w-6 bg-ivory transition-transform duration-500 ease-[var(--ease-luxe)] ${

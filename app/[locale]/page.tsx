@@ -1,19 +1,25 @@
-import { getFeaturedProjects } from "@/lib/content";
-import { Container } from "@/components/layout/Container";
 import { CurrentFocus } from "@/components/home/CurrentFocus";
 import { Hero } from "@/components/home/Hero";
 import { JourneyPreview } from "@/components/home/JourneyPreview";
+import { Container } from "@/components/layout/Container";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getFeaturedProjects } from "@/lib/content";
+import { isLocale, localizeHref, ui } from "@/lib/i18n";
+import { notFound } from "next/navigation";
 
-export default function HomePage() {
-  const featured = getFeaturedProjects();
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale = raw;
+  const featured = getFeaturedProjects(locale);
+  const copy = ui[locale];
 
   return (
     <>
-      <Hero />
-      <CurrentFocus />
+      <Hero locale={locale} />
+      <CurrentFocus locale={locale} />
 
       {featured.length > 0 ? (
         <section aria-labelledby="projects-title" className="relative py-28 sm:py-36">
@@ -21,23 +27,23 @@ export default function HomePage() {
           <Container>
             <SectionHeading
               id="projects-title"
-              eyebrow="Featured projects"
+              eyebrow={copy.featuredProjects}
               title={
                 <>
-                  Selected <em className="font-normal italic text-gold">work.</em>
+                  {copy.selectedWork} <em className="font-normal italic text-gold">{copy.selectedWorkRest}</em>
                 </>
               }
-              description="Hands-on builds, documented with their architecture, failure tests, and the decisions behind them."
+              description={copy.featuredDescription}
               action={
-                <ButtonLink href="/projects" variant="text">
-                  All projects <ButtonArrow />
+                <ButtonLink href={localizeHref("/projects", locale)} variant="text">
+                  {copy.allProjects} <ButtonArrow />
                 </ButtonLink>
               }
             />
             <ul className="space-y-8">
               {featured.map((project, index) => (
                 <li key={project.slug} className="reveal">
-                  <ProjectCard project={project} index={index} variant="feature" />
+                  <ProjectCard project={project} index={index} variant="feature" locale={locale} />
                 </li>
               ))}
             </ul>
@@ -45,7 +51,7 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      <JourneyPreview />
+      <JourneyPreview locale={locale} />
     </>
   );
 }

@@ -8,28 +8,39 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TagList } from "@/components/ui/Tag";
 import { ExternalIcon, GitHubIcon } from "@/components/ui/Icons";
+import { localizeHref, ui, type Locale, type UiCopy } from "@/lib/i18n";
 
 type Section = { id: string; title: string; content: ReactNode; wide?: boolean };
 
-const sectionTitles: Record<ProjectSectionId, string> = {
-  overview: "Overview",
-  problem: "Problem and Objectives",
-  architecture: "Architecture",
-  implementation: "Implementation",
-  decisions: "Key Technical Decisions",
-  testing: "Testing and Validation",
-  security: "Security Considerations",
-  lessons: "Challenges and Lessons Learned",
-  future: "Future Improvements",
-};
-
-function textSection(project: Project, id: ProjectSectionId): Section | null {
-  const blocks = project.sections[id];
-  if (!blocks || blocks.length === 0) return null;
-  return { id, title: sectionTitles[id], content: <ContentBlocks blocks={blocks} /> };
+function sectionTitles(copy: UiCopy): Record<ProjectSectionId, string> {
+  return {
+    overview: copy.overview,
+    problem: copy.problem,
+    architecture: copy.architecture,
+    implementation: copy.implementation,
+    decisions: copy.decisions,
+    testing: copy.testing,
+    security: copy.security,
+    lessons: copy.lessons,
+    future: copy.future,
+  };
 }
 
-function ProjectFigure({ image, openLabel }: { image: ImageAsset; openLabel: string }) {
+function textSection(project: Project, id: ProjectSectionId, copy: UiCopy): Section | null {
+  const blocks = project.sections[id];
+  if (!blocks || blocks.length === 0) return null;
+  return { id, title: sectionTitles(copy)[id], content: <ContentBlocks blocks={blocks} /> };
+}
+
+function ProjectFigure({
+  image,
+  openLabel,
+  fullSizeLabel,
+}: {
+  image: ImageAsset;
+  openLabel: string;
+  fullSizeLabel: string;
+}) {
   return (
     <figure>
       <a
@@ -45,7 +56,7 @@ function ProjectFigure({ image, openLabel }: { image: ImageAsset; openLabel: str
           className="h-auto w-full"
         />
         <span className="absolute right-4 top-4 inline-flex items-center gap-2 border border-line bg-obsidian/80 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-silver opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-          Full size <ExternalIcon className="size-3" />
+          {fullSizeLabel} <ExternalIcon className="size-3" />
         </span>
         <span className="sr-only">{openLabel}</span>
       </a>
@@ -59,29 +70,31 @@ function ProjectFigure({ image, openLabel }: { image: ImageAsset; openLabel: str
   );
 }
 
-function buildSections(project: Project): Section[] {
+function buildSections(project: Project, copy: UiCopy): Section[] {
   const sections: (Section | null)[] = [
-    textSection(project, "overview"),
-    textSection(project, "problem"),
-    textSection(project, "architecture"),
+    textSection(project, "overview", copy),
+    textSection(project, "problem", copy),
+    textSection(project, "architecture", copy),
     project.diagram
       ? {
           id: "diagram",
-          title: "Architecture Diagram",
+          title: copy.diagram,
           wide: true,
-          content: <ProjectFigure image={project.diagram} openLabel="Open the full-size diagram in a new tab" />,
+          content: (
+            <ProjectFigure image={project.diagram} openLabel={copy.openDiagram} fullSizeLabel={copy.fullSize} />
+          ),
         }
       : null,
     project.screenshots && project.screenshots.length > 0
       ? {
           id: "screenshots",
-          title: "Screenshots",
+          title: copy.screenshots,
           wide: true,
           content: (
             <ul className="space-y-10">
               {project.screenshots.map((image) => (
                 <li key={image.src.src}>
-                  <ProjectFigure image={image} openLabel="Open the full-size screenshot in a new tab" />
+                  <ProjectFigure image={image} openLabel={copy.openScreenshot} fullSizeLabel={copy.fullSize} />
                 </li>
               ))}
             </ul>
@@ -91,7 +104,7 @@ function buildSections(project: Project): Section[] {
     project.stack && project.stack.length > 0
       ? {
           id: "stack",
-          title: "Technology Stack",
+          title: copy.stack,
           wide: true,
           content: (
             <dl className="grid border-l border-t border-hairline sm:grid-cols-2">
@@ -105,16 +118,16 @@ function buildSections(project: Project): Section[] {
           ),
         }
       : null,
-    textSection(project, "implementation"),
-    textSection(project, "decisions"),
-    textSection(project, "testing"),
-    textSection(project, "security"),
-    textSection(project, "lessons"),
-    textSection(project, "future"),
+    textSection(project, "implementation", copy),
+    textSection(project, "decisions", copy),
+    textSection(project, "testing", copy),
+    textSection(project, "security", copy),
+    textSection(project, "lessons", copy),
+    textSection(project, "future", copy),
     project.repositoryUrl
       ? {
           id: "repository",
-          title: "GitHub Repository",
+          title: copy.githubRepository,
           content: (
             <a
               href={project.repositoryUrl}
@@ -129,7 +142,7 @@ function buildSections(project: Project): Section[] {
                 </span>
               </span>
               <ExternalIcon className="size-4 shrink-0 text-gold transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              <span className="sr-only">(opens in a new tab)</span>
+              <span className="sr-only">{copy.opensInNewTab}</span>
             </a>
           ),
         }
@@ -137,10 +150,10 @@ function buildSections(project: Project): Section[] {
     project.videoUrl
       ? {
           id: "video",
-          title: "Related YouTube Video",
+          title: copy.relatedVideo,
           content: (
             <ButtonLink href={project.videoUrl} variant="secondary" external>
-              Watch on YouTube <ExternalIcon />
+              {copy.watchOnYouTube} <ExternalIcon />
             </ButtonLink>
           ),
         }
@@ -159,8 +172,9 @@ function MetaItem({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function ProjectDetail({ project }: { project: Project }) {
-  const sections = buildSections(project);
+export function ProjectDetail({ project, locale }: { project: Project; locale: Locale }) {
+  const copy = ui[locale];
+  const sections = buildSections(project, copy);
   const docSections = sections.filter((section) => section.id !== "repository" && section.id !== "video");
 
   return (
@@ -173,11 +187,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
 
         <Container className="pb-16 pt-14 sm:pb-20 sm:pt-20">
-          <nav aria-label="Breadcrumb" className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-silver">
+          <nav aria-label={copy.breadcrumb} className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-silver">
             <ol className="flex items-center gap-3">
               <li>
-                <Link href="/projects" className="link-underline pb-0.5 hover:text-gold">
-                  Projects
+                <Link href={localizeHref("/projects", locale)} className="link-underline pb-0.5 hover:text-gold">
+                  {copy.projects}
                 </Link>
               </li>
               <li aria-hidden="true" className="text-gold/60">
@@ -198,10 +212,12 @@ export function ProjectDetail({ project }: { project: Project }) {
           </p>
 
           <dl className="mt-14 grid animate-rise gap-6 [animation-delay:300ms] sm:grid-cols-2 lg:grid-cols-4">
-            <MetaItem label="Type">{project.kind}</MetaItem>
-            <MetaItem label="Primary stack">{project.tags.slice(0, 3).join(" · ")}</MetaItem>
-            <MetaItem label="Documentation">{docSections.length} sections</MetaItem>
-            <MetaItem label="Repository">
+            <MetaItem label={copy.type}>{project.kind}</MetaItem>
+            <MetaItem label={copy.primaryStack}>{project.tags.slice(0, 3).join(" · ")}</MetaItem>
+            <MetaItem label={copy.documentation}>
+              {docSections.length} {copy.sections}
+            </MetaItem>
+            <MetaItem label={copy.repositoryMeta}>
               {project.repositoryUrl ? (
                 <a
                   href={project.repositoryUrl}
@@ -209,17 +225,17 @@ export function ProjectDetail({ project }: { project: Project }) {
                   rel="noopener noreferrer"
                   className="link-underline inline-flex items-center gap-2 pb-0.5 text-gold"
                 >
-                  <GitHubIcon className="size-3.5" /> View on GitHub
-                  <span className="sr-only">(opens in a new tab)</span>
+                  <GitHubIcon className="size-3.5" /> {copy.viewOnGitHub}
+                  <span className="sr-only">{copy.opensInNewTab}</span>
                 </a>
               ) : (
-                "Not published"
+                copy.notPublished
               )}
             </MetaItem>
           </dl>
 
           <div className="mt-10 animate-rise [animation-delay:360ms]">
-            <TagList tags={project.tags} label="Technologies" />
+            <TagList tags={project.tags} label={copy.technologies} />
           </div>
         </Container>
       </header>
@@ -228,7 +244,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         {sections.length > 1 ? (
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28">
-              <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-gold">Contents</p>
+              <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-gold">{copy.contents}</p>
               <ol className="mt-5 space-y-1 border-l border-hairline">
                 {sections.map((section, index) => (
                   <li key={section.id}>
@@ -265,8 +281,8 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
 
           <div className="border-t border-hairline pt-10">
-            <ButtonLink href="/projects" variant="text">
-              ← Back to all projects
+            <ButtonLink href={localizeHref("/projects", locale)} variant="text">
+              ← {copy.backToProjects}
             </ButtonLink>
           </div>
         </div>

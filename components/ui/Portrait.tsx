@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/lib/content";
+import { ui, type Locale } from "@/lib/i18n";
 
 function CornerMarks() {
   const mark = "absolute size-5 border-gold/70";
@@ -13,7 +14,9 @@ function CornerMarks() {
   );
 }
 
-export function Portrait() {
+export function Portrait({ locale }: { locale: Locale }) {
+  const profile = getProfile(locale);
+  const copy = ui[locale];
   const { src, alt } = profile.portrait;
 
   return (
@@ -46,7 +49,7 @@ export function Portrait() {
             <div aria-hidden="true" className="absolute inset-0 bg-blueprint opacity-70" />
             <span className="relative font-serif text-[6rem] font-normal italic leading-none text-gold/80">AG</span>
             <span className="relative mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-silver">
-              Portrait placeholder
+              {copy.portraitPlaceholder}
             </span>
           </div>
         )}
@@ -54,7 +57,7 @@ export function Portrait() {
         <figcaption className="flex items-end justify-between gap-4 px-6 py-5">
           <div>
             <p className="font-serif text-2xl text-ivory">{profile.name}</p>
-            <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-gold">Software → Cloud</p>
+            <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-gold">{copy.portraitCaption}</p>
           </div>
           <span aria-hidden="true" className="mb-2 h-px w-12 bg-gold/60" />
         </figcaption>
