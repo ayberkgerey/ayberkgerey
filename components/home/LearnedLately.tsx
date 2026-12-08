@@ -1,12 +1,14 @@
+"use client";
+
 import { ProjectsTrack } from "@/components/home/ProjectsTrack";
 import { Container } from "@/components/layout/Container";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ButtonArrow, ButtonLink } from "@/components/ui/ButtonLink";
-import { getFeaturedProjects } from "@/lib/content";
+import { getProjects } from "@/lib/content";
 import { ui } from "@/lib/i18n";
 
 export function LearnedLately() {
-  const featured = getFeaturedProjects();
+  const projects = getProjects();
   const copy = ui;
 
   return (
@@ -39,7 +41,7 @@ export function LearnedLately() {
         </div>
 
         <ProjectsTrack previousLabel={copy.previousLearning} nextLabel={copy.nextLearning} listLabel={copy.learnedLately}>
-          {featured.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} variant="feature" />
           ))}
         </ProjectsTrack>
