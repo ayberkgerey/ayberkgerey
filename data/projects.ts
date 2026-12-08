@@ -22,6 +22,10 @@ import taskItUpSsmDocker from "@/public/images/projects/task-it-up-ssm-docker.pn
 import taskItUpGithubActions from "@/public/images/projects/task-it-up-github-actions.png";
 import taskItUpHealth from "@/public/images/projects/task-it-up-health.png";
 import taskItUpRuntime from "@/public/images/projects/task-it-up-runtime.png";
+import cloudJanissaryBrand from "@/public/images/projects/cloud-janissary-brand.png";
+import cloudJanissaryMarketing from "@/public/images/projects/cloud-janissary-marketing.png";
+import cloudJanissaryOverview from "@/public/images/projects/cloud-janissary-overview.png";
+import cloudJanissaryFindings from "@/public/images/projects/cloud-janissary-findings.png";
 
 const ecommerceDiagram = {
   src: ecommerceOrderDiagram,
@@ -151,7 +155,165 @@ const taskItUpScreenshots = [
   },
 ];
 
+const cloudJanissaryCover = {
+  src: cloudJanissaryBrand,
+  alt: "Cloud Janissary brand mark over a night sky: the product name, the tagline Your Cloud. Your Security. Your Control., and icons for AWS, identity, encryption, and monitoring.",
+  caption: "Cloud Janissary. An agentless, read-only AWS security product for teams that ship without a security hire.",
+};
+
+const cloudJanissaryScreenshots = [
+  {
+    src: cloudJanissaryMarketing,
+    alt: "Cloud Janissary marketing page. Headline: Your AWS account already has a breach path. You just haven't ranked it yet. Beside it, a short attack path from internet to data, and a Risk Inbox of three ranked items.",
+    caption: "The product page states the job: connect internet exposure, privilege, and data, then put the next fix first.",
+  },
+  {
+    src: cloudJanissaryOverview,
+    alt: "Cloud Janissary overview: posture grade, Risk Inbox count, estimated waste, a ranked inbox of internet-exposed and identity findings, and recent scan activity.",
+    caption: "Overview is a work queue, not a dump of checks. The Risk Inbox ranks what to handle next after a read-only scan.",
+  },
+  {
+    src: cloudJanissaryFindings,
+    alt: "Findings view with open counts, severity mix, a bar chart of findings by area, and a critical internet-facing instance check. Account identifiers are redacted.",
+    caption: "Findings stay searchable and grouped by area. Ranking still happens in the Risk Inbox so this list does not become the daily queue.",
+  },
+];
+
 export const projects: Project[] = [
+  {
+    slug: "cloud-janissary",
+    title: "Cloud Janissary",
+    summary:
+      "An agentless, read-only AWS security product that turns cloud configuration into ranked work, not another unsorted alert list.",
+    kind: "Product",
+    featured: true,
+    tags: [
+      "AWS",
+      "Cloud Security",
+      "CNAPP",
+      "CSPM",
+      "IAM",
+      "Attack Path Analysis",
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Python",
+      "Terraform",
+    ],
+    coverImage: cloudJanissaryCover,
+    screenshots: cloudJanissaryScreenshots,
+    stack: [
+      { name: "AWS", purpose: "Read-only inventory and configuration across the connected account" },
+      { name: "CNAPP / CSPM", purpose: "Cloud-native protection focused on AWS accounts for small teams" },
+      { name: "IAM", purpose: "Cross-account role, entitlement review, and identity exposure" },
+      { name: "Attack path analysis", purpose: "Theoretical paths from an entry point to data or admin privilege" },
+      { name: "TypeScript and Next.js", purpose: "Product UI for Risk Inbox, findings, and scan history" },
+      { name: "Node.js", purpose: "API and scan orchestration" },
+      { name: "Python", purpose: "Configuration analysis and check evaluation" },
+      { name: "PostgreSQL", purpose: "Inventory, findings, and scan history" },
+      { name: "Terraform", purpose: "Least-privilege integration the customer applies in their account" },
+    ],
+    sections: {
+      overview: [
+        {
+          type: "paragraph",
+          text: "Cloud Janissary is a cloud-native application protection platform focused on AWS accounts for small teams. Tagline: Your Cloud. Your Security. Your Control.",
+        },
+        {
+          type: "paragraph",
+          text: "It connects through a read-only cross-account role, scans configuration without installing agents, and shows what to fix first by connecting internet exposure, privilege, and sensitive data into a clear priority queue.",
+        },
+        {
+          type: "paragraph",
+          text: "It is for teams that ship on AWS without a dedicated security hire. Builders who outgrew spreadsheets and raw finding dumps, but do not want another tool that only lists problems without order.",
+        },
+      ],
+      problem: [
+        {
+          type: "paragraph",
+          text: "Your AWS account already has a breach path. You just have not ranked it yet.",
+        },
+        {
+          type: "paragraph",
+          text: "Most security tools leave you with a long list of findings and no order. Cloud estates grow faster than security process. The result is usually a flood of alerts, duplicated findings, and no shared view of which issue actually opens a path to something valuable.",
+        },
+      ],
+      architecture: [
+        {
+          type: "paragraph",
+          text: "Cloud Janissary reads AWS configuration through a tightly scoped role, builds an inventory, and analyzes relationships across exposure, identity, and data. Instead of asking you to triage everything, it surfaces the work that changes risk first.",
+        },
+        {
+          type: "paragraph",
+          text: "It connects what is internet facing, which privileges sit on that path, and whether it reaches your data, then puts the next fix in front of you. Attack paths are derived from configuration. They are not proof that an attack happened.",
+        },
+      ],
+      implementation: [
+        {
+          type: "paragraph",
+          text: "Use a ranked Risk Inbox for daily prioritization. Inspect attack paths that show how an entry point can reach sensitive data or administrative privilege. Review findings with remediation guidance. Check entitlements for standing high-risk access. Track encryption posture and compliance coverage over time. Re-scan and see what became new or resolved.",
+        },
+        {
+          type: "heading",
+          text: "What ships in the product",
+        },
+        {
+          type: "list",
+          items: [
+            "Connects to AWS with an agentless, read-only integration",
+            "Scans account configuration and inventory",
+            "Surfaces prioritized findings and a Risk Inbox",
+            "Builds theoretical attack paths from entry points to data or admin privilege",
+            "Highlights high-risk entitlements and identity exposure",
+            "Rolls up encryption posture, including post-quantum TLS readiness based on configured AWS policies",
+            "Maps results to common compliance frameworks for progress tracking",
+            "Offers on-demand plain-English explanations for findings and alarm context",
+            "Keeps a scan history so new and resolved issues are easy to review",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          type: "heading",
+          text: "Observe, do not change the account",
+        },
+        {
+          type: "paragraph",
+          text: "The product is built around a read-only integration. It does not install agents in customer accounts, it does not write to AWS or change customer resources, and it does not read secret values.",
+        },
+        {
+          type: "heading",
+          text: "Paths and posture, not claims the evidence cannot support",
+        },
+        {
+          type: "paragraph",
+          text: "Attack paths are derived from configuration. They are not proof that an attack happened. Post-quantum readiness reflects configured policies. It does not claim clients negotiated a specific handshake.",
+        },
+      ],
+      security: [
+        {
+          type: "paragraph",
+          text: "Designed around least privilege. The product observes. It does not modify accounts, and it does not consume secret material.",
+        },
+        {
+          type: "list",
+          items: [
+            "Customer integration is a read-only cross-account role",
+            "No agents installed in the scanned account",
+            "No writes to customer resources",
+            "Secret values are not read",
+          ],
+        },
+      ],
+      future: [
+        {
+          type: "paragraph",
+          text: "Cloud Janissary is being built for teams that need clear security signal without building a full security organization first. Beta access is available on request.",
+        },
+      ],
+    },
+  },
   {
     slug: "aws-3tier-taskapp",
     title: "Task It Up: three-tier app on AWS",
