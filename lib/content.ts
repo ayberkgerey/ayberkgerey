@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import type { Project } from "@/types/content";
 
 const MAX_FEATURED = 3;
+const PINNED_FIRST = "cloud-janissary";
 
 export function getProfile() {
   return profile;
@@ -25,7 +26,9 @@ export function getCertifications() {
 }
 
 export function getProjects(): Project[] {
-  return projects;
+  const pinned = projects.filter((project) => project.slug === PINNED_FIRST);
+  const rest = projects.filter((project) => project.slug !== PINNED_FIRST);
+  return [...pinned, ...rest];
 }
 
 export function getFeaturedProjects(): Project[] {
