@@ -26,6 +26,12 @@ import cloudJanissaryBrand from "@/public/images/projects/cloud-janissary-brand.
 import cloudJanissaryMarketing from "@/public/images/projects/cloud-janissary-marketing.png";
 import cloudJanissaryOverview from "@/public/images/projects/cloud-janissary-overview.png";
 import cloudJanissaryFindings from "@/public/images/projects/cloud-janissary-findings.png";
+import lalaCloudPractice from "@/public/images/projects/lala-cloud-practice.png";
+import lalaCloudReview from "@/public/images/projects/lala-cloud-review.png";
+import lalaCloudDashboard from "@/public/images/projects/lala-cloud-dashboard.png";
+import lalaCloudExam from "@/public/images/projects/lala-cloud-exam.png";
+import lalaCloudAnalytics from "@/public/images/projects/lala-cloud-analytics.png";
+import lalaCloudAchievements from "@/public/images/projects/lala-cloud-achievements.png";
 
 const ecommerceDiagram = {
   src: ecommerceOrderDiagram,
@@ -179,6 +185,48 @@ const cloudJanissaryScreenshots = [
   },
 ];
 
+const lalaCloudCover = {
+  src: lalaCloudPractice,
+  alt: "Lala Cloud practice path. Section 1 Rookie is cleared across twelve units. Section 2 Challenger is locked after the first open unit. Section 3 Veteran remains locked.",
+  caption: "Practice is a path of 12-question units. A unit clears only when every question in it has been answered correctly.",
+  compact: true,
+};
+
+const lalaCloudScreenshots = [
+  {
+    src: lalaCloudPractice,
+    alt: "Practice path with Rookie units cleared and Challenger units locked, showing the route from first units toward later sections.",
+    caption: "The practice path groups questions into units of 12. The next unit stays locked until the previous one is cleared.",
+    compact: true,
+  },
+  {
+    src: lalaCloudReview,
+    alt: "Review Vault with due, incorrect, and bookmarked counts, and a tagged S3 storage-class question with four options.",
+    caption: "Review Vault holds due cards, misses, and bookmarks. Questions are tagged, including Exam-style and Practice.",
+  },
+  {
+    src: lalaCloudDashboard,
+    alt: "Quest Map dashboard with player level, streak, daily quests, certification progress cards, and a domain progress path.",
+    caption: "The dashboard shows level, streak, daily quests, per-certification progress, and domain accuracy on the selected exam.",
+  },
+  {
+    src: lalaCloudExam,
+    alt: "Exam Simulator with a full exam option of 65 questions in 130 minutes, custom practice lengths, and a score history list.",
+    caption: "Timed exam simulations give a score and domain breakdown after submit. Custom practice exams use a shorter timer.",
+  },
+  {
+    src: lalaCloudAnalytics,
+    alt: "Battle Analytics with streak and accuracy stats, an activity calendar, a 30-day activity chart, and a domain accuracy chart.",
+    caption: "Analytics cover activity, accuracy, domain mix, and exam history. Readiness is labeled as a practice indicator, not an official pass probability.",
+  },
+  {
+    src: lalaCloudAchievements,
+    alt: "Achievement Seals with overall unlock progress, closest seals, and a Practice group of bronze, silver, gold, and legend medals.",
+    caption: "Achievement seals unlock from real progress. Repeating the same question does not count as a new unlock.",
+    compact: true,
+  },
+];
+
 export const projects: Project[] = [
   {
     slug: "cloud-janissary",
@@ -310,6 +358,139 @@ export const projects: Project[] = [
         {
           type: "paragraph",
           text: "Cloud Janissary is being built for teams that need clear security signal without building a full security organization first. Beta access is available on request.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "lala-cloud",
+    title: "Lala Cloud",
+    summary:
+      "A gamified AWS certification practice app that explains why an answer is right or wrong, then brings missed questions back until they stick.",
+    kind: "Product",
+    featured: true,
+    liveUrl: "https://lalacloud.vercel.app",
+    tags: [
+      "AWS Certification",
+      "React",
+      "Node.js",
+      "Vite",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Vercel",
+    ],
+    coverImage: lalaCloudCover,
+    screenshots: lalaCloudScreenshots,
+    stack: [
+      { name: "React, Vite, and Tailwind", purpose: "Study UI for practice, exams, review, analytics, and achievements" },
+      { name: "Node.js and Express", purpose: "API for accounts, questions, answers, exams, and progress" },
+      { name: "Prisma and PostgreSQL", purpose: "Accounts, questions, answers, exams, and progress" },
+      { name: "Vercel", purpose: "Hosting for the web app and API" },
+    ],
+    sections: {
+      overview: [
+        {
+          type: "paragraph",
+          text: "Lala Cloud is a study product for people preparing for AWS certification exams. Tagline: Master the Cloud, One Quest at a Time.",
+        },
+        {
+          type: "paragraph",
+          text: "It covers six live certifications: SAA-C03, CLF-C02, AIF-C01, DVA-C03, SOA-C03, and DEA-C01. Each certification keeps its own practice progress. XP, level, streak, and achievements stay on one account.",
+        },
+        {
+          type: "paragraph",
+          text: "Questions are original. Each one includes a written explanation and a reason the other options are wrong. Questions are tagged Exam-style or Practice.",
+        },
+      ],
+      problem: [
+        {
+          type: "paragraph",
+          text: "Certification study often becomes a pile of questions with a score and no clear next step. A miss does not always turn into understanding, and it is hard to see which domain is actually weak.",
+        },
+        {
+          type: "paragraph",
+          text: "Lala Cloud's objective is a short daily loop: practice, read the explanation, repair the miss, and check readiness without pretending to predict an official AWS result.",
+        },
+      ],
+      architecture: [
+        {
+          type: "paragraph",
+          text: "The product is a React and Vite web app with an Express API, Prisma, and PostgreSQL, deployed on Vercel. A signed-in learner picks a certification, works through a practice path, sits a timed exam simulation, and reviews misses. Progress, analytics, and achievements are computed from saved answers.",
+        },
+        {
+          type: "paragraph",
+          text: "Practice is grouped into units of 12. A unit clears only when every question in it has been answered correctly. A missed question returns after the rest of the unit until it is answered correctly. The next unit stays locked until the previous one is cleared.",
+        },
+      ],
+      implementation: [
+        {
+          type: "heading",
+          text: "What ships",
+        },
+        {
+          type: "list",
+          items: [
+            "Six AWS certification tracks with separate progress",
+            "A practice path of 12-question units, with missed questions returning until correct",
+            "Explanations and per-option reasoning",
+            "Timed exam simulations with score and domain breakdown",
+            "A review vault for due cards, misses, and bookmarks",
+            "XP, levels, streaks, daily quests, and achievement seals",
+            "Analytics for activity, accuracy, weak services, missed topics, and exam history",
+            "A practice readiness indicator that is not an official AWS passing probability",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          type: "heading",
+          text: "Explain the miss",
+        },
+        {
+          type: "paragraph",
+          text: "The product is built so a wrong answer shows the explanation before the learner moves on.",
+        },
+        {
+          type: "heading",
+          text: "Clear a unit by getting the questions right",
+        },
+        {
+          type: "paragraph",
+          text: "Seeing a question once is not enough to open the next unit. A unit clears only when every question in it has been answered correctly.",
+        },
+        {
+          type: "heading",
+          text: "Keep readiness honest",
+        },
+        {
+          type: "paragraph",
+          text: "The gauge is a practice indicator based on coverage and accuracy. It is not a pass probability.",
+        },
+        {
+          type: "heading",
+          text: "Keep certifications separate",
+        },
+        {
+          type: "paragraph",
+          text: "Switching exams changes the path, analytics, and exam history. Shared game progress stays on the account.",
+        },
+      ],
+      security: [
+        {
+          type: "list",
+          items: [
+            "Accounts use email and password sessions",
+            "The published site does not expose the local admin",
+            "Progress import does not accept XP, level, answers, or achievements from the client",
+            "Lala Cloud is not affiliated with or endorsed by Amazon Web Services",
+          ],
+        },
+      ],
+      future: [
+        {
+          type: "paragraph",
+          text: "Email verification and account recovery are planned. They are not part of the current release.",
         },
       ],
     },

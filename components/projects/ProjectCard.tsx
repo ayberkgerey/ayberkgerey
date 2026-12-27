@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ContentBlock, Project } from "@/types/content";
 import { TagList } from "@/components/ui/Tag";
-import { GitHubIcon } from "@/components/ui/Icons";
+import { ExternalIcon, GitHubIcon } from "@/components/ui/Icons";
 import { ui } from "@/lib/i18n";
 
 type ProjectCardProps = {
@@ -133,7 +133,20 @@ export function ProjectCard({
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-4 pt-10">
-          {project.repositoryUrl ? (
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-silver transition-colors duration-300 hover:text-gold"
+            >
+              <ExternalIcon className="size-3.5" />
+              {copy.liveSite}
+              <span className="sr-only">
+                {copy.liveSiteFor} {project.title} {copy.opensInNewTab}
+              </span>
+            </a>
+          ) : project.repositoryUrl ? (
             <a
               href={project.repositoryUrl}
               target="_blank"

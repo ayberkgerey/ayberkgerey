@@ -129,6 +129,29 @@ function buildSections(project: Project, copy: UiCopy): Section[] {
     textSection(project, "security", copy),
     textSection(project, "lessons", copy),
     textSection(project, "future", copy),
+    project.liveUrl
+      ? {
+          id: "live",
+          title: copy.liveSite,
+          content: (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 border border-line bg-card px-6 py-5 transition-colors duration-500 hover:border-gold"
+            >
+              <span className="flex min-w-0 items-center gap-4">
+                <ExternalIcon className="size-5 shrink-0 text-ivory" />
+                <span className="truncate font-mono text-sm text-ivory">
+                  {project.liveUrl.replace(/^https?:\/\//, "")}
+                </span>
+              </span>
+              <ExternalIcon className="size-4 shrink-0 text-gold transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="sr-only">{copy.opensInNewTab}</span>
+            </a>
+          ),
+        }
+      : null,
     project.repositoryUrl
       ? {
           id: "repository",
@@ -180,7 +203,9 @@ function MetaItem({ label, children }: { label: string; children: ReactNode }) {
 export function ProjectDetail({ project }: { project: Project }) {
   const copy = ui;
   const sections = buildSections(project, copy);
-  const docSections = sections.filter((section) => section.id !== "repository" && section.id !== "video");
+  const docSections = sections.filter(
+    (section) => section.id !== "repository" && section.id !== "video" && section.id !== "live",
+  );
 
   return (
     <article>

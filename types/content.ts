@@ -51,6 +51,7 @@ export type Project = {
   screenshots?: ImageAsset[];
   stack?: TechStackItem[];
   repositoryUrl?: string;
+  liveUrl?: string;
   videoUrl?: string;
   sections: Partial<Record<ProjectSectionId, ContentBlock[]>>;
 };
