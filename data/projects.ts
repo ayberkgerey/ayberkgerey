@@ -26,6 +26,7 @@ import cloudJanissaryBrand from "@/public/images/projects/cloud-janissary-brand.
 import cloudJanissaryMarketing from "@/public/images/projects/cloud-janissary-marketing.png";
 import cloudJanissaryOverview from "@/public/images/projects/cloud-janissary-overview.png";
 import cloudJanissaryFindings from "@/public/images/projects/cloud-janissary-findings.png";
+import lalaCloudBrand from "@/public/images/projects/lala-cloud-brand.jpg";
 import lalaCloudPractice from "@/public/images/projects/lala-cloud-practice.png";
 import lalaCloudReview from "@/public/images/projects/lala-cloud-review.png";
 import lalaCloudDashboard from "@/public/images/projects/lala-cloud-dashboard.png";
@@ -186,10 +187,9 @@ const cloudJanissaryScreenshots = [
 ];
 
 const lalaCloudCover = {
-  src: lalaCloudPractice,
-  alt: "Lala Cloud practice path. Section 1 Rookie is cleared across twelve units. Section 2 Challenger is locked after the first open unit. Section 3 Veteran remains locked.",
-  caption: "Practice is a path of 12-question units. A unit clears only when every question in it has been answered correctly.",
-  compact: true,
+  src: lalaCloudBrand,
+  alt: "Lala Cloud brand mark over clouds and mountains: a geometric eagle, the product name, and the tagline Master the Cloud, One Quest at a Time.",
+  caption: "Lala Cloud. A study product for AWS certification practice. Tagline: Master the Cloud, One Quest at a Time.",
 };
 
 const lalaCloudScreenshots = [
