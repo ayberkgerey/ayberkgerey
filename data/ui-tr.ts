@@ -76,6 +76,8 @@ export const uiTr: UiCopy = {
   screenshots: "Ekran görüntüleri",
   stack: "Teknolojiler",
   githubRepository: "GitHub",
+  liveSite: "Canlı site",
+  liveSiteFor: "Canlı site:",
   relatedVideo: "İlgili YouTube videosu",
   watchOnYouTube: "YouTube’da izle",
   fullSize: "Tam boyut",

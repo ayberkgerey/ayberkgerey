@@ -68,6 +68,8 @@ export type UiCopy = {
   screenshots: string;
   stack: string;
   githubRepository: string;
+  liveSite: string;
+  liveSiteFor: string;
   relatedVideo: string;
   watchOnYouTube: string;
   fullSize: string;
@@ -166,6 +168,8 @@ export const ui: UiCopy = {
   screenshots: "Screenshots",
   stack: "Technology Stack",
   githubRepository: "GitHub Repository",
+  liveSite: "Live site",
+  liveSiteFor: "Live site for",
   relatedVideo: "Related YouTube Video",
   watchOnYouTube: "Watch on YouTube",
   fullSize: "Full size",
