@@ -196,7 +196,7 @@ const lalaCloudScreenshots = [
   {
     src: lalaCloudPractice,
     alt: "Practice path with Rookie units cleared and Challenger units locked, showing the route from first units toward later sections.",
-    caption: "The practice path groups questions into units of 12. The next unit stays locked until the previous one is cleared.",
+    caption: "The practice path groups questions into units of 12 across Rookie, Challenger, Veteran, and Master. The next unit stays locked until the previous one is cleared.",
     compact: true,
   },
   {
@@ -378,29 +378,31 @@ export const projects: Project[] = [
       "Express",
       "Prisma",
       "PostgreSQL",
+      "Neon",
       "Vercel",
     ],
     coverImage: lalaCloudCover,
     screenshots: lalaCloudScreenshots,
     stack: [
-      { name: "React, Vite, and Tailwind", purpose: "Study UI for practice, exams, review, analytics, and achievements" },
+      { name: "React, Vite, and Tailwind", purpose: "Public marketing site and study UI for practice, exams, review, analytics, and achievements" },
       { name: "Node.js and Express", purpose: "API for accounts, questions, answers, exams, and progress" },
       { name: "Prisma and PostgreSQL", purpose: "Accounts, questions, answers, exams, and progress" },
+      { name: "Neon", purpose: "Managed PostgreSQL" },
       { name: "Vercel", purpose: "Hosting for the web app and API" },
     ],
     sections: {
       overview: [
         {
           type: "paragraph",
-          text: "Lala Cloud is a study product for people preparing for AWS certification exams. Tagline: Master the Cloud, One Quest at a Time.",
+          text: "Lala Cloud is a live study product at lalacloud.vercel.app for people preparing for AWS certification exams. Tagline: Master the Cloud, One Quest at a Time. This release has no paid plan.",
         },
         {
           type: "paragraph",
-          text: "It covers six live certifications: SAA-C03, CLF-C02, AIF-C01, DVA-C03, SOA-C03, and DEA-C01. Each certification keeps its own practice progress. XP, level, streak, and achievements stay on one account.",
+          text: "It covers six certifications: SAA-C03, CLF-C02, AIF-C01, DVA-C03, SOA-C03, and DEA-C01. The catalog is 3,000 original questions, 500 per certification. Each certification keeps its own practice progress. XP, level, streak, and achievements stay on one account.",
         },
         {
           type: "paragraph",
-          text: "Questions are original. Each one includes a written explanation and a reason the other options are wrong. Questions are tagged Exam-style or Practice.",
+          text: "Every question includes a written explanation and a reason the other options are wrong. Questions are tagged Exam-style or Practice. Progress follows the account on any device.",
         },
       ],
       problem: [
@@ -416,11 +418,11 @@ export const projects: Project[] = [
       architecture: [
         {
           type: "paragraph",
-          text: "The product is a React and Vite web app with an Express API, Prisma, and PostgreSQL, deployed on Vercel. A signed-in learner picks a certification, works through a practice path, sits a timed exam simulation, and reviews misses. Progress, analytics, and achievements are computed from saved answers.",
+          text: "The product is a React and Vite web app with an Express API, Prisma, and PostgreSQL on Neon, deployed on Vercel. A signed-in learner picks a certification, works through a practice path, sits a timed exam simulation, and reviews misses. Progress, analytics, and achievements are computed from saved answers.",
         },
         {
           type: "paragraph",
-          text: "Practice is grouped into units of 12. A unit clears only when every question in it has been answered correctly. A missed question returns after the rest of the unit until it is answered correctly. The next unit stays locked until the previous one is cleared.",
+          text: "Practice is grouped into units of 12 across four sections: Rookie, Challenger, Veteran, and Master. A unit clears only when every question in it has been answered correctly. A missed question returns after the rest of the unit until it is answered correctly. The next unit stays locked until the previous one is cleared.",
         },
       ],
       implementation: [
@@ -431,14 +433,31 @@ export const projects: Project[] = [
         {
           type: "list",
           items: [
-            "Six AWS certification tracks with separate progress",
-            "A practice path of 12-question units, with missed questions returning until correct",
-            "Explanations and per-option reasoning",
-            "Timed exam simulations with score and domain breakdown",
+            "A public site with sign-up, six certification tracks, and no paid plan in this release",
+            "3,000 original questions, 500 per certification, with explanations and per-option reasoning",
+            "A practice path of 12-question units in Rookie, Challenger, Veteran, and Master, with missed questions returning until correct",
+            "Timed exam simulations with score and domain breakdown, using the question count and time published for each certification",
             "A review vault for due cards, misses, and bookmarks",
             "XP, levels, streaks, daily quests, and achievement seals",
             "Analytics for activity, accuracy, weak services, missed topics, and exam history",
             "A practice readiness indicator that is not an official AWS passing probability",
+            "JSON export and account deletion from Settings",
+          ],
+        },
+        {
+          type: "heading",
+          text: "Exam simulators",
+        },
+        {
+          type: "table",
+          columns: ["Certification", "Questions", "Minutes"],
+          rows: [
+            ["SAA-C03 Solutions Architect Associate", "65", "130"],
+            ["CLF-C02 Cloud Practitioner", "65", "90"],
+            ["AIF-C01 AI Practitioner", "65", "90"],
+            ["DVA-C03 Developer Associate", "65", "130"],
+            ["SOA-C03 CloudOps Engineer Associate", "65", "130"],
+            ["DEA-C01 Data Engineer Associate", "65", "130"],
           ],
         },
       ],
@@ -475,14 +494,25 @@ export const projects: Project[] = [
           type: "paragraph",
           text: "Switching exams changes the path, analytics, and exam history. Shared game progress stays on the account.",
         },
+        {
+          type: "heading",
+          text: "Original questions, not dumps",
+        },
+        {
+          type: "paragraph",
+          text: "Questions are written for Lala Cloud. They are not official AWS items and they are not exam dumps.",
+        },
       ],
       security: [
         {
           type: "list",
           items: [
-            "Accounts use email and password sessions",
+            "Accounts use email and a hashed password, with one session cookie",
+            "No advertising or analytics cookies",
             "The published site does not expose the local admin",
             "Progress import does not accept XP, level, answers, or achievements from the client",
+            "Settings can export a JSON backup and delete the account",
+            "Error logs are kept for about 30 days and do not include passwords or answers",
             "Lala Cloud is not affiliated with or endorsed by Amazon Web Services",
           ],
         },
@@ -490,7 +520,7 @@ export const projects: Project[] = [
       future: [
         {
           type: "paragraph",
-          text: "Email verification and account recovery are planned. They are not part of the current release.",
+          text: "Email verification and account recovery are planned. This release does not send email codes.",
         },
       ],
     },
